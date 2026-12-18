@@ -779,7 +779,7 @@ const EXAMPLE=[
   {name:'Example whey A',price:'2499',pack:'1',scoop:'33',pro:'24'},
   {name:'Example whey B',price:'2199',pack:'1',scoop:'30',pro:'18'},
 ].map(migrate);
-let S={items:EXAMPLE.map(x=>({...x})),lang:'en',clean:false,cal:'m',pm:'g',dm:'scoops',spd:1,gpd:50,rv:'',askedSig:null};
+let S={items:[blank(),blank()],lang:'en',clean:false,cal:'m',pm:'g',dm:'scoops',spd:1,gpd:50,rv:'',askedSig:null};
 const okSpd=v=>{v=Math.round(+v);return v>=1&&v<=4?v:1};
 function applyState(s){
   if(s&&Array.isArray(s.items)&&s.items.length){S={items:s.items.slice(0,MAX_PRODUCTS).map(migrate),lang:s.lang==='hi'?'hi':'en',clean:!!s.clean,cal:s.cal==='y'?'y':'m',pm:s.pm==='pct'?'pct':'g',dm:s.dm==='grams'?'grams':'scoops',spd:okSpd(s.spd),gpd:+s.gpd>0?+s.gpd:50,rv:s.rv==='side'||s.rv==='list'?s.rv:'',askedSig:null};return true}
@@ -883,10 +883,10 @@ function renderInputs(){
     <div class="loadbox"><select class="loadsel" data-load="${i}" aria-label="${esc(t.loadPh)} ${LETTERS[i]}"${LIB.length?'':' disabled'}>${opts(it)}</select>
       <button type="button" class="act" data-act="upd" data-i="${i}"${on?'':' disabled'} title="${esc(on?t.tipUpd:t.tipLoadFirst)}">${t.upd}</button>
       <button type="button" class="act" data-act="del" data-i="${i}"${on?'':' disabled'} title="${esc(on?t.tipDel:t.tipLoadFirst)}">${t.del}</button></div>
-    ${f(i,'price',t.fPrice,'2499','₹','')}
-    ${f(i,'pack',t.fPack,'1','','',`<span class="tip ${pl?'ok':''}" id="pk-${i}">${pl?esc(t.packRead(pl)):esc(t.packTip)}</span>`)}
-    ${f(i,'scoop',t.fServ,'33','','g')}
-    ${pmG?f(i,'pro',t.fPro,'24','','g'):f(i,'pct',t.fPct,'78','','%')}
+    ${f(i,'price',t.fPrice,'','₹','')}
+    ${f(i,'pack',t.fPack,'','','',`<span class="tip ${pl?'ok':''}" id="pk-${i}">${pl?esc(t.packRead(pl)):esc(t.packTip)}</span>`)}
+    ${f(i,'scoop',t.fServ,'','','g')}
+    ${pmG?f(i,'pro',t.fPro,'','','g'):f(i,'pct',t.fPct,'','','%')}
     <p class="err" id="err-${i}"></p>
     <div class="pcard-foot"><button type="button" class="act save" data-act="save" data-i="${i}">${t.saveRow}</button>
     ${S.items.length>1?`<button type="button" class="quiet" data-rm="${i}" aria-label="${t.remove} ${LETTERS[i]}">${t.remove}</button>`:''}</div>
