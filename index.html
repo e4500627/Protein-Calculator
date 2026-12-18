@@ -5,218 +5,410 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which protein is really cheaper? Compare scoops, savings and cost per gram</title>
 <meta name="description" content="Compare protein powders, prices, servings, and cost per gram to find out which one saves you the most.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat+Alternates:wght@600&family=Kalam:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--card:#fafafa;--ink:#111111;--mute:#666666;--line:#e0e0e0;--acc:#111111;--accink:#ffffff;--warn:#f2f2f2;--warnink:#333333;--r:14px;
---win:#15803d;--winink:#ffffff;--winbg:#eaf7ee;--lose:#c62828;--loseink:#ffffff;--losebg:#fdecec;--mid:#b45309;--midbg:#fff4e0}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0c0c;--card:#181818;--ink:#f4f4f4;--mute:#999999;--line:#2a2a2a;--acc:#ffffff;--accink:#0c0c0c;--warn:#222222;--warnink:#d0d0d0;
---win:#4ade80;--winink:#04210f;--winbg:#0f2618;--lose:#f87171;--loseink:#2a0707;--losebg:#2c1111;--mid:#fbbf24;--midbg:#2a200c}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
-h2{font-size:1.2rem;margin:0 0 12px}
-h3{margin:0;font-size:1.05rem}
-.meta{color:var(--mute);font-size:.88rem}
-.note{background:var(--warn);color:var(--warnink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem;margin:14px 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-label.f{display:block;font-size:.88rem;color:var(--mute);margin-bottom:4px}
-input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-input[type=checkbox]{width:auto}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{border:0;background:var(--card);color:var(--ink);padding:7px 14px;font:inherit;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--acc);color:var(--accink);font-weight:600}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;cursor:pointer}
-.chip:hover{border-color:var(--ink)}
-.chip.sm{padding:5px 12px;font-size:.85rem}
-.btn{display:inline-block;text-align:center;text-decoration:none;padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;border:1px solid var(--acc);color:var(--acc);background:transparent;cursor:pointer;transition:opacity .15s}
-.btn:hover{opacity:.85}
-.btn.main{background:var(--acc);color:var(--accink)}
-.btn.off{opacity:.4;border-style:dashed;cursor:not-allowed}
-.prod{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--bg)}
-.rh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.loadsel{width:auto;max-width:230px;padding:6px 10px;font-size:.88rem}
-.loadbox{display:flex;flex-direction:column;gap:6px;align-items:stretch}
-.loadact{display:flex;gap:6px}
-.act{flex:1;white-space:nowrap;font:inherit;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;transition:opacity .15s}
-.act:disabled{opacity:.4;cursor:not-allowed}
-.act.upd:not(:disabled){border-color:var(--win);color:var(--win);background:var(--winbg)}
-.act.del:not(:disabled){border-color:var(--lose);color:var(--lose);background:var(--losebg)}
-.act:not(:disabled):hover{opacity:.8}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-@media(min-width:680px){.fields{grid-template-columns:1.3fr 1fr 1fr 1fr}}
-.more-fields{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
-.qp{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.qp button{font:inherit;font-size:.78rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.qp button:hover{border-color:var(--ink)}
-.qp button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
-.qp button.rec{border-color:var(--win);color:var(--win);font-weight:700}
-.qp button.rec.on{background:var(--win);color:var(--winink);border-color:var(--win)}
-.warn{color:var(--lose);font-size:.88rem;margin:8px 0 0}
-.rowfoot{display:flex;justify-content:flex-end;margin-top:10px}
-.more{margin:10px 0 0}
-.more summary{cursor:pointer;font-weight:600;font-size:.92rem;margin-bottom:8px}
-/* saved products */
-#lib{border:1px dashed var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--bg)}
-.liblist{list-style:none;margin:0 0 10px;padding:0;max-height:260px;overflow:auto}
-.liblist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-.liblist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1}
-.liblist input{margin-top:4px}
-.liblist small{display:block;color:var(--mute);font-size:.8rem}
-/* daily intake + question */
-.daily{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
-.ask{border:2px solid var(--mid);background:var(--midbg);border-radius:12px;padding:12px 14px;margin:0 0 12px}
-.pulse{box-shadow:0 0 0 4px var(--mid);border-color:var(--mid)}
-/* results */
-.verdict{background:var(--winbg);color:var(--ink);border:2px solid var(--win);border-radius:var(--r);padding:18px 20px;margin:14px 0}
-.vk{font-size:.85rem;font-weight:700;color:var(--win)}
-.vn{font-size:1.6rem;font-weight:800;letter-spacing:-.01em;color:var(--win)}
-.vsave{margin-top:8px;font-size:1.02rem}
-.verdict.same{background:var(--card);border-color:var(--line)}.verdict.same .vk,.verdict.same .vn{color:var(--ink)}
-.eqh{margin:14px 0 6px;font-weight:700}
-.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.eq>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.9rem;line-height:1.3}
-.eq b{display:block;font-size:1.25rem}
-.eq small{display:block;color:var(--mute);font-size:.78rem;margin-top:2px}
-.ei{font-size:1.3rem}
-.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding:4px 2px 6px}
-.pc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
-.pc.win{border:2px solid var(--win);background:var(--winbg)}
-.pc.lose{border:2px solid var(--lose)}
-.pc.mid{border-color:var(--line)}
-.rk{display:inline-block;font-size:.78rem;font-weight:700;color:var(--ink);background:var(--line);padding:2px 9px;border-radius:999px;margin-bottom:6px}
-.rk.win{background:var(--win);color:var(--winink)}
-.rk.lose{background:var(--lose);color:var(--loseink)}
-.big{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:10px 0}
-.pc.win .big{color:var(--win)}.pc.lose .big{color:var(--lose)}
-.big small{display:block;font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--mute);margin-top:3px}
-.xtra{border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:.92rem;background:var(--card);border:1px solid var(--line)}
-.xtra small{color:var(--mute);font-size:.78rem}
-.xtra.win{background:var(--bg);border-color:var(--win);color:var(--win)}
-.xtra.lose{background:var(--losebg);border-color:var(--lose);color:var(--lose)}
-.xtra.mid{background:var(--midbg);border-color:var(--mid);color:var(--mid)}
-.xtra b{font-size:1.08rem}
-dl{margin:0}dl>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:.92rem}
-dt{color:var(--mute)}dd{margin:0;font-weight:600}
-dd.best{background:var(--win);color:var(--winink);border-radius:6px;padding:0 6px}
-dd.worst{background:var(--losebg);color:var(--lose);border-radius:6px;padding:0 6px}
-.rank{list-style:none;margin:0;padding:0}
-.lrow{padding:12px;border-top:1px solid var(--line);border-radius:10px}
-.lrow.win{background:var(--winbg);border:2px solid var(--win);margin-bottom:6px}
-.lrow.lose{border:2px solid var(--lose);margin-top:6px}
-.lt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.lv{margin-left:auto;font-weight:800;font-size:1.25rem}.lv small{font-size:.75rem;font-weight:500;color:var(--mute);margin-left:4px}
-.lrow.win .lv{color:var(--win)}.lrow.lose .lv{color:var(--lose)}
-.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
-.fill{height:100%;background:var(--mid);border-radius:99px}.fill.win{background:var(--win)}.fill.lose{background:var(--lose)}
-.ls{font-size:.9rem;color:var(--mute)}
-.shopgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-footer{color:var(--mute);font-size:.85rem;padding:12px 0 40px}
-.top-bar{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;padding:26px 0 6px}
-.user-pill{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute)}
-.link-btn{background:none;border:none;color:var(--ink);font:inherit;cursor:pointer;padding:0;text-decoration:underline;font-size:inherit}
-.link-btn:hover{opacity:.7}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}
-.modal-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);max-width:440px;width:100%;padding:26px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
-.modal-card h2{margin:0 0 6px;font-size:1.35rem;font-weight:800}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9999;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+/* Direction: label-reading, honest, a little handwritten.
+   World: the nutrition table on a tub, a steel scoop, a kitchen calendar with pen notes.
+   Brand: haldi #F2C14E + bone #EDE6D8, Montserrat Alternates + Kalam (channel look, locked 10 Dec 2026). */
+:root{
+  --deep:#12110f;--bg:#161513;--card:#1c1a18;--raised:#262421;--sunk:#2e2b27;
+  --ink:#ede6d8;--ink2:#aaa398;--mute:#8a847a;
+  --line:rgba(237,230,216,.09);--line2:rgba(237,230,216,.16);
+  --haldi:#f2c14e;--on-haldi:#1f1606;
+  --good:#4ADE80;--good-bg:rgba(74,222,128,.12);--bad:#F87171;--bad-bg:rgba(248,113,113,.12);
+  --brand:"Montserrat Alternates",system-ui,sans-serif;--ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Kalam","Comic Sans MS",cursive;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--haldi);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+
+/* header */
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px 0 6px}
+.brand p{margin:0}
+.brand h1{margin:0;font-family:var(--brand);font-weight:600;font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.015em}
+.brand .lede{margin-top:2px;color:var(--ink2);font-size:15px;line-height:1.5}
+@media(min-width:768px){.brand .lede,.brand h1{white-space:nowrap}}
+.assoc.top{background:none;border:0;padding:0;margin:0 0 4px;font-size:12.5px;color:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px}
+.seg button{border:0;background:none;min-height:36px;padding:4px 12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink2);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--sunk);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.quiet{border:0;background:none;color:var(--ink2);cursor:pointer;font-size:14px;font-weight:500;padding:8px;min-height:40px;border-radius:8px;transition:color .15s var(--ease)}
+.quiet:hover{color:var(--ink)}
+.quiet:disabled{opacity:.4;cursor:default}
+
+/* sections */
+section.block{padding:48px 0;border-top:1px solid var(--line)}
+#inputs.block{padding:14px 0 36px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+#inputs .head{margin-bottom:12px}#inputs .head h2{font-size:20px}#inputs .head p{margin-top:2px;font-size:14px}
+.head h2{margin:0;font-family:var(--brand);font-weight:600;font-size:24px;line-height:1.2}
+.head p{margin:8px 0 0;color:var(--ink2);font-size:15px;max-width:60ch}
+body.clean #inputs,body.clean .hide-clean{display:none}
+
+/* handwritten note: the one signature, only on the winner */
+.note{font-family:var(--hand);color:var(--good);font-size:19px;line-height:1;white-space:nowrap;padding-bottom:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C20 2.5 45 6.5 62 3.8S90 3 98 4.6' fill='none' stroke='%234ade80' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% 7px no-repeat}
+
+/* saved products library */
+.loadbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.loadsel{background:var(--raised);border:1px solid var(--line);border-radius:8px;min-height:34px;padding:2px 8px;font-size:13px;flex:1 1 140px;max-width:100%}
+.loadsel:focus{outline:none;border-color:var(--haldi)}
+.act{white-space:nowrap;font-size:12px;font-weight:600;padding:4px 10px;min-height:30px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;transition:opacity .15s var(--ease),color .15s var(--ease)}
+.act:disabled{opacity:.35;cursor:default}
+.act:not(:disabled):hover{color:var(--ink)}
+.act.arm{color:var(--bad);border-color:var(--bad)}
+.act.save{color:var(--haldi);border-color:rgba(242,193,78,.45)}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--ink2);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;min-height:36px;transition:color .15s var(--ease),border-color .15s var(--ease)}
+.chip:hover:not(:disabled){color:var(--ink);border-color:var(--ink2)}
+.chip:disabled{opacity:.4;cursor:default}
+.addrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}
+.hint{font-size:13px;color:var(--mute)}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-4px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:9999;transition:opacity .2s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* sign-up pop-up */
+.user-pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink2)}
+.link-btn{background:none;border:0;color:var(--ink);cursor:pointer;padding:0;text-decoration:underline;font-size:inherit}
+.link-btn.arm{color:var(--bad)}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,9,8,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9998;overflow:auto}
+.modal-card{background:var(--card);border:1px solid var(--line2);border-radius:20px;max-width:440px;width:100%;padding:28px;box-shadow:0 16px 40px rgba(0,0,0,.45);animation:swap .25s var(--ease)}
+.modal-card h2{margin:0 0 8px;font-family:var(--brand);font-weight:600;font-size:22px;line-height:1.2}
+.modal-card .meta{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.modal-card .field{margin-bottom:12px}
+.modal-card .field label span{color:var(--mute)}
+.modal-card .field input{width:100%;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.modal-card .field input:focus{outline:none;border-color:var(--haldi)}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink2);margin:0 0 14px;cursor:pointer;line-height:1.45}
+.consent input{width:auto;margin-top:3px;accent-color:var(--haldi)}
+.btn{display:block;width:100%;text-align:center;padding:11px 16px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line2);color:var(--ink);background:transparent;cursor:pointer;transition:opacity .15s var(--ease)}
+.btn:hover{opacity:.85}
+.btn.main{background:var(--haldi);color:var(--on-haldi);border-color:var(--haldi)}
+.btn+.btn{margin-top:8px}
+.modal-card .once{font-size:12px;color:var(--mute);margin:12px 0 0;text-align:center}
+.formerr{color:var(--bad);font-size:14px;margin:0 0 12px}
+.fine+.fine{margin-top:12px}
+
+/* inputs */
+.pgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.pcard-head{display:flex;align-items:center;gap:12px}
+.letter{width:28px;height:28px;flex:none;border-radius:8px;background:var(--raised);color:var(--ink);display:inline-grid;place-items:center;font-weight:600;font-size:14px;line-height:1}
+.pcard-head input{flex:1;background:transparent;border:0;border-bottom:1px solid var(--line2);font-weight:500;font-size:17px;padding:4px 0 8px}
+.pcard-head input:focus{outline:none;border-bottom-color:var(--haldi)}
+.pcard-head input::placeholder,.in input::placeholder{color:var(--mute)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:14px;color:var(--ink2);line-height:1.3}
+.in{display:flex;align-items:center;gap:4px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:0 12px;transition:border-color .15s var(--ease)}
+.in:focus-within{border-color:var(--haldi)}
+.in span{color:var(--mute);font-size:15px}
+.in input{width:100%;background:transparent;border:0;padding:10px 0;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.in input:focus{outline:none}
+.tip{font-size:13px;color:var(--mute);margin-top:-4px}
+.tip.ok{color:var(--ink2)}
+.err{color:#e5484d;font-size:14px;margin:0}
+.err:empty{display:none}
+.add-tile{border:1px dashed var(--line2);background:none;border-radius:16px;min-height:128px;cursor:pointer;color:var(--ink2);font-weight:500;font-size:15px;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.add-tile:hover{border-color:var(--ink2);color:var(--ink)}
+
+/* answer */
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 32px}
+@media(max-width:600px){.verdict{padding:20px}}
+.v-pick{margin:0;font-size:17px;color:var(--ink2)}
+.v-pick b{font-weight:500;color:var(--ink)}
+.v-big{margin:8px 0;font-weight:700;font-size:clamp(34px,5.6vw,56px);line-height:1.05;letter-spacing:-.025em;color:var(--good)}
+.neutral .v-big{color:var(--ink);font-weight:600;font-size:clamp(24px,3.4vw,32px)}
+.verdict:not(.neutral){border-left:3px solid var(--good)}
+.v-sub{margin:0;color:var(--ink2);font-size:15px}
+.trap{margin:20px 0 0;padding:12px 16px;border-radius:10px;background:var(--raised);border-left:2px solid var(--ink2);color:var(--ink);font-size:15px;max-width:62ch}
+
+.eqs{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:480px){.eqs[data-count="2"],.eqs[data-count="3"],.eqs[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.eqs[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.eqs[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.eq-card{container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:600px){.eq-card{padding:16px 20px}}
+.eq-card header{display:flex;align-items:center;gap:12px;font-weight:500;font-size:17px;padding-bottom:12px}
+.eq-card .nm{flex:1 1 9ch;min-width:9ch;overflow-wrap:anywhere}
+.eq{display:grid;grid-template-columns:136px 24px minmax(0,1fr);align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.eq figure{margin:0}
+.eq svg{display:block;width:100%;height:auto}
+.is{font-family:var(--hand);font-size:32px;line-height:1;color:var(--mute);text-align:center}
+.eqv b{display:block;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.01em}
+.eqv small{display:block;color:var(--ink2);font-size:14px;margin-top:4px;line-height:1.35}
+.eqv .pgm{color:var(--ink);font-weight:500}
+.eq.key{background:var(--raised);margin-inline:-24px;padding-inline:24px;border-top-color:transparent}
+@media(max-width:600px){.eq.key{margin-inline:-20px;padding-inline:20px}}
+.eq.key small{color:var(--ink)}
+.eggs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:16px 0 0;font-size:14px;color:var(--ink2)}
+.eggs svg{width:16px;height:18px}
+.eggs span{margin-left:8px}
+.pctl{margin:4px 0 0;font-size:13px;color:var(--mute)}
+@container (max-width:330px){.eq{grid-template-columns:96px 16px minmax(0,1fr);gap:8px}.eqv b{font-size:23px}.eqv small{font-size:12px}.is{font-size:24px}}
+@container (max-width:250px){.eq{grid-template-columns:76px 12px minmax(0,1fr);gap:6px}.eqv b{font-size:20px}}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px}
+.lg svg{width:28px;height:auto;flex:none}
+.lg b{font-weight:500}
+.lg span{color:var(--ink2)}
+
+/* one calendar section: Month | Year */
+.cal-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
+.mnav{display:flex;align-items:center;gap:8px}
+.mnav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink2);display:grid;place-items:center;transition:color .15s var(--ease),border-color .15s var(--ease)}
+.mnav button:hover{color:var(--ink);border-color:var(--line2)}
+.mnav button svg{width:16px;height:16px}
+.mnav h3{margin:0;min-width:8em;text-align:center;font-weight:500;font-size:18px}
+.panel.swap{animation:swap .22s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:1100px}
+.wkd{font-size:12px;color:var(--mute);text-align:center;padding-bottom:2px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:2px}
+.day.pad{background:none;border:0}
+.dn{font-size:11px;color:var(--ink2);line-height:1;padding-left:2px}
+.day.today{border-color:var(--ink)}
+.day.today .dn{color:var(--ink);font-weight:600}
+.sc{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:2px;margin-top:auto;justify-items:center}
+.sc svg{display:block;width:100%;height:auto;max-width:var(--cup,56px)}
+.cal[data-count="1"]{--cols:1;--cup:80px}
+.cal[data-count="2"]{--cols:2;--cup:72px}
+.cal[data-count="3"]{--cols:3;--cup:56px}
+.cal[data-count="4"]{--cols:4;--cup:44px}
+@media(max-width:640px){.cal{gap:2px}.day{padding:3px 2px;border-radius:6px}
+  .cal[data-count="1"],.cal[data-count="2"],.cal[data-count="3"]{--cols:1;--cup:44px}
+  .cal[data-count="4"]{--cols:2;--cup:26px}}
+
+.totals{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
+@media(max-width:600px){.totals{padding:2px 12px}}
+.trow{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow svg{width:32px;height:auto}
+.trow .tn{font-weight:500}
+.trow .tn small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.trow .pg b{white-space:nowrap}
+.trow .tot{white-space:nowrap;font-weight:600;font-size:clamp(22px,3.2vw,28px);line-height:1;letter-spacing:-.01em;text-align:right}
+.trow .pg{text-align:right;font-family:var(--ui);font-variant-numeric:tabular-nums}
+.trow .pg b{display:block;font-weight:500;font-size:17px;line-height:1.2;color:var(--ink)}
+.trow .pg i{font-style:normal;font-weight:400;font-size:13px;color:var(--ink2);margin-left:2px}
+.trow .pg small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+@media(max-width:600px){
+  .trow{grid-template-columns:28px minmax(0,1fr) auto;gap:2px 12px}
+  .trow svg{width:28px}
+  .trow .tot{grid-row:1;grid-column:3}
+  .trow .pg{grid-row:2;grid-column:2/-1;text-align:left}
+}
+.totals .foot{margin:0;padding:10px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:13px}
+
+/* year: 12 compact month cards */
+.months{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mcal{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .15s var(--ease)}
+.mcal:hover{border-color:var(--line2)}
+.mcal.cur{border-color:var(--ink2)}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mh b{font-weight:500;font-size:15px}
+.mh span{color:var(--mute);font-size:12px;white-space:nowrap}
+.msc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;justify-items:center}
+.months[data-count="1"] .msc{grid-template-columns:minmax(0,1fr)}
+.msc svg{display:block;width:100%;height:auto;max-width:84px}
+
+/* buy */
+.buy{display:grid;gap:16px}
+.buy h2{margin:0;font-family:var(--brand);font-weight:600;font-size:20px}
+.fine{font-size:13px;color:var(--mute);max-width:75ch;margin:0;line-height:1.6}
+.empty{color:var(--ink2);margin:0}
+footer{margin-top:8px;padding:40px 0 32px;border-top:1px solid var(--line);color:var(--mute)}
+footer .cols3{display:grid;gap:28px 48px;grid-template-columns:minmax(0,1fr)}
+footer .col{display:grid;gap:28px;align-content:start}
+@media(min-width:700px){footer .cols3{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols3>:first-child{grid-column:1/-1}}
+@media(min-width:1000px){footer .cols3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}footer .cols3>:first-child{grid-column:auto}}
+footer h3{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+footer p{margin:0;max-width:65ch;font-size:14px;line-height:1.65;color:var(--mute)}
+footer .tag{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);max-width:none;font-family:var(--brand);font-weight:600;color:var(--ink2)}
+
+/* cheaper per gram of protein = green, pricier = red */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:999px;vertical-align:middle;text-align:left}
+.badge.good{color:var(--good);background:var(--good-bg);border:1px solid var(--good)}
+.badge.bad{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad)}
+.eq-card header{flex-wrap:wrap}
+.eq-card.good{border-left:3px solid var(--good)}
+.eq-card.bad{border-left:3px solid var(--bad)}
+.eq-card.good .eq.key .eqv b{color:var(--good)}
+.eq-card.bad .eq.key .eqv b{color:var(--bad)}
+.trow.good{box-shadow:inset 3px 0 0 var(--good);padding-left:12px}
+.trow.bad{box-shadow:inset 3px 0 0 var(--bad);padding-left:12px}
+.tn .badge{margin-left:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.assoc{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink2);margin:0 0 8px}
+.assoc b{color:var(--ink)}
+.shopgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:768px){.shopgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.shopbtn{display:flex;align-items:center;justify-content:center;min-height:56px;text-align:center;text-wrap:balance;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;line-height:1.3;border:1px solid var(--line2);color:var(--ink);background:transparent;transition:opacity .15s var(--ease),border-color .15s var(--ease)}
+.shopbtn:hover{border-color:var(--ink2)}
+.shopbtn.off{opacity:.4;border-style:dashed;cursor:not-allowed}
+.rank{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.lrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.lrow.good{border-left:3px solid var(--good)}.lrow.bad{border-left:3px solid var(--bad)}
+.lt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lt b{font-weight:500}
+.lv{margin-left:auto;font-weight:700;font-size:22px;white-space:nowrap}.lv small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:4px}
+.lrow.good .lv{color:var(--good)}.lrow.bad .lv{color:var(--bad)}
+.track{height:8px;background:var(--raised);border-radius:99px;overflow:hidden;margin:10px 0}
+.fill{height:100%;border-radius:99px;background:#8f887d;transition:width .3s var(--ease)}.fill.good{background:var(--good)}.fill.bad{background:var(--bad)}
+.xtra{font-size:14px;color:var(--ink2);margin:0 0 6px}.xtra small{color:var(--mute);font-size:12px}.xtra b{color:var(--ink)}
+.xtra.good b{color:var(--good)}.xtra.bad b{color:var(--bad)}
+.ls{font-size:12px;color:var(--mute)}
+.rk{display:inline-block;font-size:12px;font-weight:600;color:var(--ink);background:var(--raised);padding:3px 8px;border-radius:999px}
+.daily{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.daily h3{margin:0 0 12px;font-family:var(--brand);font-weight:600;font-size:18px}
+.dailyrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start}
+.dailyrow label{display:block;font-size:14px;color:var(--ink2);margin-bottom:6px}
+#spd{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;min-width:130px}
+#spd:focus{outline:none;border-color:var(--haldi)}
+#gpdWrap{min-width:220px;max-width:340px}
+.qp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qp button{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;min-height:28px}
+.qp button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qp button.rec{border-color:var(--haldi);color:var(--haldi);font-weight:600}
+.qp button.rec.on{background:var(--haldi);color:var(--on-haldi)}
+.ask{border:1px solid var(--haldi);background:rgba(242,193,78,.08);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px;max-width:70ch}
+.ask p{margin:4px 0 6px}
+.pulse{box-shadow:0 0 0 4px rgba(242,193,78,.55);border-color:var(--haldi)!important}
+#assume{margin:12px 0 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top-bar">
-<div>
-<h1>Which protein is really cheaper?</h1>
-</div>
-<div id="userPill" class="user-pill" hidden>
-<span id="userIdent"></span>
-<button type="button" id="signOutBtn" class="link-btn">Sign out</button>
-</div>
-</header>
-<p class="note"><b>As an Amazon Associate I earn from qualifying purchases.</b> The Buy buttons on this page are Amazon affiliate links. They cost you nothing extra.</p>
+  <header class="top">
+    <div class="brand">
+            <h1 data-t="title">What a scoop of your protein really costs</h1>
+      <p class="lede" data-t="lede">Copy four numbers from each tub’s label. You get the price of one scoop, the protein that gives more for your money, and what one scoop a day costs each month.</p>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
+      </div>
+      <button type="button" class="quiet" id="clean-btn" aria-pressed="false">Results only</button>
+      <div id="userPill" class="user-pill" hidden><span id="userIdent"></span><button type="button" id="signOutBtn" class="link-btn" data-t="signOut">Sign out</button></div>
+    </div>
+  </header>
+  <p class="assoc top" data-t="assocTop"></p>
 
-<main>
-<section class="panel">
-<h2>1. Add your products</h2>
-<p class="meta" style="margin-top:-6px">Enter the price, no. of servings &amp; protein per serving. Tap the quick picks to fill faster.</p>
-<div><label class="f">Protein input mode</label>
-<div class="seg" role="group" aria-label="What do you know?">
-<button type="button" data-pm="g" aria-pressed="true">I know protein per scoop (g)</button>
-<button type="button" data-pm="pct" aria-pressed="false">I know protein %</button>
-</div></div>
+  <section class="block" id="inputs" aria-labelledby="h-label">
+    <div class="head">
+      <div>
+        <h2 id="h-label" data-t="hLabel">From the label</h2>
+        <p data-t="hLabelSub">Price from Amazon or the shop. The rest from the nutrition table on the tub.</p>
+      </div>
+      <div class="controls">
+        <button type="button" class="quiet" id="ex-btn" data-t="example">Load example</button>
+        <button type="button" class="quiet" id="clear-btn" data-t="clear">Clear all</button>
+      </div>
+    </div>
+    <div class="controls" style="margin:-8px 0 16px"><span class="hint" data-t="pmLabel">Protein input</span>
+      <div class="seg" role="group" aria-label="Protein input">
+        <button type="button" data-pm="g" aria-pressed="true" data-t="pmG">Protein per scoop (g)</button>
+        <button type="button" data-pm="pct" aria-pressed="false" data-t="pmPct">Protein %</button>
+      </div></div>
+    <div id="pcards" class="pgrid"></div>
+    <div class="addrow" id="addrow"></div>
+    <div class="daily" id="daily">
+      <h3 data-t="dailyHead">How much protein do you take daily?</h3>
+      <div id="askBox" class="ask" hidden><b data-t="askHead">One quick question 👇</b><p id="askTxt"></p><button type="button" class="link-btn" id="seeRes" data-t="seeRes">See my comparison ↓</button></div>
+      <div class="dailyrow">
+        <div><label data-t="dmLabel">Count my daily intake by</label>
+          <div class="seg" role="group" aria-label="Daily intake mode"><button type="button" data-dm="scoops" aria-pressed="true" data-t="dmScoops">Scoops / day</button><button type="button" data-dm="grams" aria-pressed="false" data-t="dmGrams">Grams of protein / day</button></div></div>
+        <div id="spdWrap"><label for="spd" data-t="spdLabel">Scoops / day</label><select id="spd"></select></div>
+        <div id="gpdWrap" hidden><label for="gpd" data-t="gpdLabel">Protein from shakes / day (g)</label><div class="in"><input type="number" id="gpd" min="5" max="500" step="5" inputmode="numeric" placeholder="e.g. 50"><span>g</span></div><div class="qp" id="qp" role="group" aria-label="Quick picks"></div></div>
+      </div>
+    </div>
+  </section>
 
-<div id="rows"></div>
-<div class="row"><button class="chip" id="add" type="button">+ Add another product</button><button class="chip" id="saveAll" type="button" title="Save every named product to your list in this browser">💾 Save all to my products</button></div>
+  <section class="block" aria-labelledby="h-answer">
+    <div class="head"><h2 id="h-answer" data-t="hAnswer">The answer</h2>
+      <div class="seg" role="group" aria-label="View"><button type="button" data-rv="side" aria-pressed="true" data-t="rvSide">Side by side</button><button type="button" data-rv="list" aria-pressed="false" data-t="rvList">Top to bottom</button></div></div>
+    <div id="verdict" aria-live="polite" tabindex="-1"></div>
+    <div id="ranklist"></div>
+    <div id="eqs" class="eqs"></div>
+    <p class="hint" id="assume"></p>
+  </section>
 
-<div class="daily">
-<h3 style="margin:0 0 10px">How much do you take daily?</h3>
-<div id="askBox" class="ask" hidden><b>One quick question 👇</b><p id="askTxt" style="margin:4px 0 6px"></p><button type="button" class="link-btn" id="seeRes">See my comparison ↓</button></div>
-<div class="row" style="gap:14px;align-items:flex-start">
-<div><label class="f">Count my daily intake by</label>
-<div class="seg" role="group" aria-label="Daily intake mode">
-<button type="button" data-dm="scoops" aria-pressed="true">Scoops / day</button>
-<button type="button" data-dm="grams" aria-pressed="false">Grams of protein / day</button>
-</div></div>
-<div id="spdWrap" style="min-width:120px"><label class="f" for="spd">Scoops / day</label>
-<select id="spd"><option value="1">1 scoop</option><option value="2">2 scoops</option><option value="3">3 scoops</option><option value="4">4 scoops</option></select></div>
-<div id="gpdWrap" style="min-width:200px" hidden><label class="f" for="gpd">Protein from shakes / day (g)</label>
-<input type="number" id="gpd" min="5" max="500" step="5" value="50" placeholder="e.g. 50" inputmode="numeric">
-<div class="qp" role="group" aria-label="Quick picks"></div></div>
-</div>
-</div>
-<div class="row" style="margin-top:14px"><button class="btn main" id="go" type="button">Compare products</button></div>
-<p class="meta">The prices are the ones you type in. Check the live price on Amazon before you buy, because the price shown there at purchase is what you pay.</p>
-</section>
+  <section class="block" aria-labelledby="h-cal">
+    <div class="head">
+      <div>
+        <h2 id="h-cal" data-t="hCal">One scoop a day</h2>
+        <p id="cal-sub"></p>
+      </div>
+      <div class="seg" role="group" aria-label="Month or year" id="cal-seg">
+        <button type="button" data-cal="m" aria-pressed="true" data-t="tMonth">Month</button>
+        <button type="button" data-cal="y" aria-pressed="false" data-t="tYear">Year</button>
+      </div>
+    </div>
+    <div class="cal-bar">
+      <div class="mnav">
+        <button type="button" data-mv="-1" id="mv-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <h3 id="cal-title" aria-live="polite"></h3>
+        <button type="button" data-mv="1" id="mv-next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="legend" id="cal-legend"></div>
+    </div>
+    <div class="panel" id="panel-m"><div class="cal" id="cal"></div><div class="totals" id="cal-total"></div></div>
+    <div class="panel" id="panel-y" hidden><div class="months" id="months"></div><div class="totals" id="year-total"></div></div>
+  </section>
 
-<section id="results" aria-live="polite"></section>
-<section class="panel" id="shop"></section>
-</main>
-
-<footer>
-<p><b>Privacy:</b> The calculator runs in your browser. The prices and product details you type are not sent to me; if you save products, they are kept only in your own browser. If you choose to leave your phone number or email (optional), it is sent to a private Google Sheet that only I can see and used only to send you updates about protein prices and new videos. I don't sell or share it. To have it deleted, message me via the YouTube channel @Stillfiguringitoutwithadi. When you click a Buy button you go to Amazon.in, which may set its own cookies and collect its own data under Amazon's privacy notice.</p>
-<p>Results depend entirely on the numbers you enter. Always check the label on the product you receive. "What the extra money buys" uses approximate prices that vary by city and brand.</p>
-</footer>
+  <section class="block buy hide-clean" aria-label="Buy" id="shop">
+    <h2 data-t="shopHead">Ready to buy? Pick your protein type</h2>
+    <p class="assoc" data-th="shopNote"></p>
+    <div class="shopgrid" id="shop-grid"></div>
+  </section>
+  <footer>
+    <div class="cols3">
+      <section><h3 data-t="fPrivH">Privacy</h3><p data-th="privacy"></p></section>
+      <section><h3 data-t="fResH">About the results</h3><p data-t="resultsNote"></p></section>
+      <div class="col">
+        <section><h3 data-t="fAffH">Affiliate links</h3><p data-t="fAffBody"></p></section>
+        <section><h3 data-t="howSum">How it works</h3><p data-t="lede2"></p></section>
+      </div>
+    </div>
+    <p class="tag" data-t="brand">Still figuring it out with Adi</p>
+  </footer>
 </div>
 
 <div class="modal-overlay" id="authModal" hidden>
-<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-<h2 id="authTitle">Welcome to Protein Price Calculator</h2>
-<p class="meta" style="margin:0 0 16px">Want updates on protein price drops and new videos? Leave your phone number or email. This is optional, and the calculator works either way.</p>
-<form id="authForm" novalidate>
-<div style="margin-bottom:12px">
-<label class="f" for="authPhone">Phone number <span class="meta">(optional if email is entered)</span></label>
-<input type="tel" id="authPhone" placeholder="e.g. 9876543210" autocomplete="tel">
-</div>
-<div style="margin-bottom:16px">
-<label class="f" for="authEmail">Email address <span class="meta">(optional if phone is entered)</span></label>
-<input type="email" id="authEmail" placeholder="e.g. name@example.com" autocomplete="email">
-</div>
-<label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:0 0 14px;cursor:pointer">
-<input type="checkbox" id="authConsent" style="width:auto;margin-top:3px">
-<span>I agree that Aditya can store my phone/email in a private Google Sheet and use it only to send me updates about protein prices and new videos. I can ask for it to be deleted any time via the YouTube channel @Stillfiguringitoutwithadi.</span>
-</label>
-<p class="warn" id="authErr" hidden style="margin:0 0 12px"></p>
-<button class="btn main" style="width:100%" type="submit">Save my details &amp; continue</button>
-<button class="btn" style="width:100%;margin-top:8px" type="button" id="authSkip">Skip, just use the calculator</button>
-<p class="meta" style="font-size:.78rem;margin:12px 0 0;text-align:center">We'll only ask once per device.</p>
-</form>
-</div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <h2 id="authTitle" data-t="authTitle">Want a heads-up when protein prices drop?</h2>
+    <p class="meta" data-t="authSub">Leave your phone number or email and I will tell you when prices fall and when new videos go up. This is optional, and your comparison stays right here either way.</p>
+    <form id="authForm" novalidate>
+      <div class="field"><label for="authPhone" data-th="lPhone">Phone number <span>(optional if email is entered)</span></label>
+        <div class="in"><input type="tel" id="authPhone" data-tph="phPhone" placeholder="e.g. 9876543210" autocomplete="tel"></div></div>
+      <div class="field"><label for="authEmail" data-th="lEmail">Email address <span>(optional if phone is entered)</span></label>
+        <div class="in"><input type="email" id="authEmail" data-tph="phEmail" placeholder="e.g. name@example.com" autocomplete="email"></div></div>
+      <label class="consent"><input type="checkbox" id="authConsent"><span data-t="consent">I agree that Aditya can store my phone/email in a private Google Sheet and use it only to send me updates about protein prices and new videos. I can ask for it to be deleted any time via the YouTube channel @Stillfiguringitoutwithadi.</span></label>
+      <p class="formerr" id="authErr" hidden role="alert"></p>
+      <button class="btn main" id="authGo" type="submit" data-t="authGo">Save my details &amp; continue</button>
+      <button class="btn" type="button" id="authSkip" data-t="authSkip">Skip, just use the calculator</button>
+      <p class="once" data-t="once">We'll only ask once per device.</p>
+    </form>
+  </div>
 </div>
 
 <script>
-/* ===== OPTIONAL: GOOGLE FORM LEAD CAPTURE =====
-1. Create a Google Form with 2 short-answer questions: "Phone" and "Email".
-2. Link the Form to a Google Sheet (Responses tab -> Link to Sheets).
-3. From the pre-filled link, copy the formResponse URL and entry IDs:
-*/
-const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfuiQVQgKhAgtXF-t0DtAjWkSULlWmejhlR2SrKF_f1gJBQrw/formResponse';
-const ENTRY_PHONE = 'entry.173170474';
-const ENTRY_EMAIL = 'entry.1490251573';
-
+{
+/* ---------- settings you edit ---------- */
 /* ===== SET THESE TWO THINGS ===== */
 const TAG='';   // your Amazon.in tracking ID (optional since direct links are set below)
 const LINKS={
@@ -242,462 +434,818 @@ const CATS=[
 {key:'gainer',label:'Mass gainers',query:'mass gainer'}
 ];
 
-/* ===== QUICK PICKS (edit freely) ===== */
-const QP={
- protein:[20,22,24,25,26,27,30],   // g protein per scoop
- pct:[70,75,78,80,85,90],          // protein %
- scoop:[30,31,33,35,40],           // serving size in g
- pack:[0.5,1,2,4],                 // pack size in kg
- gpd:[25,30,50,75,100]             // protein from shakes per day
-};
 
-/* ===== "WHAT THE EXTRA MONEY BUYS" (approx. price RANGES in ₹ — update anytime) =====
- lo/hi = cheapest and costliest ₹ per unit, step = smallest amount shown, protein = g protein per unit (optional) */
-const EQUIV=[
- {icon:'🍗',name:'chicken breast',unit:'kg',lo:300,hi:400,step:0.5,protein:230},
- {icon:'🌱',name:'unflavoured pea protein',unit:'kg',lo:900,hi:1300,step:0.5,protein:800},
- {icon:'🥚',name:'eggs',unit:'',lo:6,hi:8,step:6,protein:6},
- {icon:'🫘',name:'soya chunks',unit:'kg',lo:160,hi:240,step:0.5,protein:520},
- {icon:'🧀',name:'paneer',unit:'kg',lo:380,hi:480,step:0.5,protein:180},
- {icon:'⚡',name:'tubs of creatine (250 g)',unit:'',lo:600,hi:900,step:1},
- {icon:'🏋️',name:'months of gym fees',unit:'',lo:800,hi:1500,step:1}
-];
 
-const $=s=>document.querySelector(s);
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const inr=n=>'₹'+(n>=100?Math.round(n).toLocaleString('en-IN'):n.toFixed(2));
-const inr0=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const round1=n=>Math.round(n*10)/10;
-const fmtG=n=>Number.isInteger(round1(n))?String(round1(n)):round1(n).toFixed(1);
-let uid=0;
-const newRow=()=>({id:++uid,name:'',protein:'',pct:'',scoop:'',pack:'',unit:'kg',servings:'',price:'',libId:null});
-const S={rows:[newRow(),newRow()],pm:'g',dm:'scoops',spd:1,gpd:50,view:innerWidth<700?'list':'side',show:false,askedSig:null};
 
-const U={g:1,kg:1000,lb:453.592};
-const proOf=r=>S.pm==='g'?+r.protein:(+r.pct/100)*(+r.scoop);
+/* ===== OPTIONAL: GOOGLE FORM LEAD CAPTURE =====
+1. Create a Google Form with 2 short-answer questions: "Phone" and "Email".
+2. Link the Form to a Google Sheet (Responses tab -> Link to Sheets).
+3. From the pre-filled link, copy the formResponse URL and entry IDs:
+*/
+const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfuiQVQgKhAgtXF-t0DtAjWkSULlWmejhlR2SrKF_f1gJBQrw/formResponse';
+const ENTRY_PHONE = 'entry.173170474';
+const ENTRY_EMAIL = 'entry.1490251573';
 
-function calcServingsFromPack(pack,unit,scoop){
- const pk=(+pack||0)*U[unit||'g'],sc=+scoop||0;
- if(pk>0&&sc>0){
-  const raw=pk/sc;
-  if(Math.abs(raw-Math.round(raw))<1e-4)return String(Math.round(raw));
-  const r1=Math.round(raw*10)/10;
-  if(Math.abs(raw-r1)<1e-4)return String(r1);
-  return String(Math.round(raw));
- }
- return null;
-}
-
-function calcRow(r){
- const scoop=+r.scoop||0,price=+r.price,pro=proOf(r);
- const autoN=calcServingsFromPack(r.pack,r.unit,r.scoop);
- const n=+r.servings||(autoN?+autoN:0);
- if(!(pro>0&&n>0&&price>0)||(scoop>0&&pro>scoop))return null;
- const ps=price/n,pg=ps/pro;
- return{n,ps,pg,pct:scoop>0?pro/scoop*100:null,pro,price};
-}
-const getItems=()=>S.rows.map((r,i)=>{const c=calcRow(r);return c?Object.assign(c,{name:r.name.trim()||'Product '+(i+1)}):null}).filter(Boolean);
-
-function linkFor(c){return LINKS[c.key]||(TAG?`https://www.amazon.in/s?k=${encodeURIComponent(c.query)}&tag=${encodeURIComponent(TAG)}`:'')}
-function buy(c,text,main){
- const h=linkFor(c);
- return h?`<a class="btn${main?' main':''}" href="${esc(h)}" target="_blank" rel="sponsored noopener">${text}</a>`
- :`<span class="btn off" aria-disabled="true" title="Link coming soon">${text}</span>`;
-}
-
-/* ---------- saved products library ---------- */
-const LIB_KEY='protein_calc_library',PREF_KEY='protein_calc_prefs',OLD_KEY='protein_calc_saved_products';
-let LIB=[];
-const pickFields=p=>({name:p.name||'',protein:p.protein||'',pct:p.pct||'',scoop:p.scoop||'',pack:p.pack||'',unit:p.unit||'kg',servings:p.servings||''});
-function storeLib(){
- try{localStorage.setItem(LIB_KEY,JSON.stringify(LIB));return true}
- catch(e){showToast('Could not save. Your browser is blocking storage.');return false}
-}
-function upsertLib(o){
- const key=o.name.trim().toLowerCase();
- const found=LIB.find(p=>p.name.trim().toLowerCase()===key);
- if(found){Object.assign(found,o);return 'updated'}
- LIB.unshift(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)},o));
- return 'added';
-}
-function snapshot(r){
- const o=pickFields(r),sc=+o.scoop;o.name=o.name.trim();
- if(S.pm==='g'){if(+o.protein>0&&sc>0)o.pct=String(round1(o.protein/sc*100))}
- else{if(+o.pct>0&&sc>0)o.protein=String(round1(o.pct*sc/100))}
- return o;
-}
-function loadLib(){
- try{const v=JSON.parse(localStorage.getItem(LIB_KEY)||'[]');LIB=Array.isArray(v)?v:[]}catch(e){LIB=[]}
- // one-time move of products saved by the older version of this page
- try{
-  const raw=localStorage.getItem(OLD_KEY);
-  if(raw){
-   const p=JSON.parse(raw);
-   (p&&p.rows||[]).forEach((r,i)=>{if(+r.protein>0||+r.pct>0)upsertLib(Object.assign(pickFields(r),{name:(r.name||'').trim()||'Saved product '+(i+1)}))});
-   if(p&&p.pm)S.pm=p.pm;if(p&&p.dm)S.dm=p.dm;if(p&&p.spd)S.spd=+p.spd;if(p&&p.gpd)S.gpd=+p.gpd;
-   if(storeLib())localStorage.removeItem(OLD_KEY);
+/* ---------- words ---------- */
+const T = {
+  en:{
+    assocTop:'As an Amazon Associate I earn from qualifying purchases. Buy links are affiliate links.',
+    fAffBody:'As an Amazon Associate I earn from qualifying purchases. The Buy buttons on this page are Amazon affiliate links. They cost you nothing extra.',
+    fPrivH:'Privacy', fResH:'About the results', fAffH:'Affiliate links', howSum:'How it works',
+    lede2:'Copy four numbers from each tub’s label. You get the price of one scoop, the protein that gives more for your money, and what your daily protein costs each month.',
+    shopHead:'Ready to buy? Pick your protein type', shopNote:'<b>These are Amazon affiliate links.</b> As an Amazon Associate I earn from qualifying purchases. You pay the same price.',
+    resultsNote:'Results depend entirely on the numbers you enter. Always check the label on the product you receive. Prices change often: check the price on Amazon before you buy. Protein per scoop can vary from batch to batch, so this compares what the label says. "Eggs" uses about 6 g protein per large egg. This is a price tool, not medical or diet advice.',
+    dailyHead:'How much protein do you take daily?', dmLabel:'Count my daily intake by', dmScoops:'Scoops / day', dmGrams:'Grams of protein / day', gpdLabel:'Protein from shakes / day (g)', spdLabel:'Scoops / day',
+    scoopOpt:n=>`${n} scoop${n>1?'s':''}`, recChip:g=>`⭐ ${g} g · recommended`, askHead:'One quick question 👇', seeRes:'See my comparison ↓',
+    askText:(items,rec,spd)=>`Your products give different protein per scoop (${items}), so comparing "per scoop" isn't fair. <b>How many grams of protein do you want from your shake every day?</b>${rec?` We've filled in <b>${rec.g} g</b> (${spd} scoop${spd>1?'s':''} of the higher-protein one, ${rec.name}). Change it if you like.`:''}`,
+    rvSide:'Side by side', rvList:'Top to bottom', perGword:'per g protein',
+    assumeG:g=>`Costs assume ${g} g of protein a day from each product, with 30-day months and 365-day years.`,
+    assumeS:(n,g,l)=>`Costs assume ${n} scoop${n>1?'s':''} a day of each product. Savings compare the same protein: ${g} g a day (what ${n} scoop${n>1?'s':''} of ${l} gives you).`,
+    dayTxt:(isG,n)=>isG?`${n} g protein a day`:`${n} scoop${n>1?'s':''} a day`,
+    lSave:(y,m,w)=>`Saves you <b>${y}/year</b> · ${m}/month<br><small>vs ${w}, for the same protein</small>`,
+    lPay:(y,m,d,b)=>`You pay <b>+${y}/year</b> · +${m}/month<br><small>+${d} per g protein vs ${b}</small>`,
+    lSame:'Same cost per gram of protein',
+    lMeta:(yr,ps,pro,n)=>`${yr}/year · ${ps} per scoop · ${pro} g protein per scoop · ${n} servings per pack`,
+    brand:'Still figuring it out with Adi',
+    title:'What a scoop of your protein really costs',
+    lede:'Type the label numbers. See the real cost per gram of protein.',
+    hLabel:'From the label', hLabelSub:'Price from the shop, the rest from the nutrition table.',
+    hAnswer:'The answer',
+    hCal:'What your daily protein costs', tMonth:'Month', tYear:'Year',
+    subM:'What your daily protein costs with every product, each day, with its price inside. Days are rounded to the rupee; totals use the exact price.',
+    subY:'Priced by the real number of days in each month. Tap a month to open it.',
+    fPrice:'Price of the tub', fPack:'Tub size', fServ:'Serving size (1 scoop)', fPro:'Protein in 1 serving', fPct:'Protein %',
+    pmLabel:'Protein input', pmG:'Protein per scoop (g)', pmPct:'Protein %',
+    packTip:'Type 1 for 1 kg, 500 for 500 g, or 2 lb', packRead:s=>`Read as ${s}`,
+    namePh:l=>`Protein ${l} name`,
+    add:'+ Add another product', maxHint:'Up to 4 products', example:'Load example', clear:'Clear all', remove:'Remove',
+    protein:'protein', cScoop:g=>`1 scoop (${g} g of powder)`, cFair:'for 25 g protein · decides the winner',
+    perG:p=>`${p} per g protein`,
+    cPack:n=>`whole tub · lasts ${n} days`, cMonth:(m,d)=>`${m}, ${d}`,
+    scoopsWord:'scoops', daysWord:'days', bestNote:'best deal', cheap:'Cheapest per g protein', pricey:'Priciest per g protein',
+    eggs:(g,n)=>`${g} g protein ≈ ${n} egg${n==1?'':'s'}`,
+    pctLine:p=>`The filled part of the scoop is protein, ${p}% of the powder`,
+    pick:l=>`<b>${l}</b> is the better deal`, save:s=>`Saves ${s} a year`,
+    saveSub:(l,g,n,isG)=>isG?`For the same protein: ${g} g a day`:`For the same protein as ${n} scoop${n>1?'s':''} of ${l} a day (${g} g)`,
+    trap:(l,g)=>`${l} has the cheaper scoop, but only ${g} g protein in it, so each gram of protein costs more.`,
+    tie:'Both cost the same for the protein you get',
+    one:'Add a second protein to compare', oneHead:(n,p)=>`<b>${n}</b> costs ${p} a scoop`,
+    oneSub:p=>`One scoop a day costs ${p} this month`,
+    none:'Fill in a protein to see the answer',
+    errMissing:'Fill in price, tub size, serving size and protein',
+    errPro:'Protein in 1 serving can’t be more than the serving size. Check the label.',
+    nextPack:'Next tub, at this daily amount from today', on:(l,d)=>`${l} on ${d}`,
+    wk:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    prev:'Previous', next:'Next',
+    results:'Results only', inputs:'Show inputs',
+    buyHead:'Found your pick? Check it on Amazon', yearAll:y=>`All of ${y}`,
+    proGot:'protein',
+    /* saved products */
+    loadPh:'📂 Load product…', loadNone:'📂 No saved products yet', upd:'✏️ Update', del:'🗑 Delete', sure:'Sure?',
+    saveRow:'💾 Save to my products', saveAll:'💾 Save all to my products',
+    tipUpd:'Save the changes in this product to your saved product', tipDel:'Delete this from your saved products', tipLoadFirst:'Load a saved product first',
+    needName:'Give this product a name first, so you can find it later.', needPro:'Fill in the protein first.',
+    savedNew:n=>`Saved “${n}” ✓ Pick it from “Load product” next time.`, savedUpd:n=>`Updated “${n}” in your products ✓`,
+    updated:n=>`Updated “${n}” ✓`, dupName:'Another saved product already has this name.',
+    loaded:n=>`Loaded “${n}”. Enter today’s price.`, deleted:n=>`Deleted “${n}” from saved products.`,
+    saveAllNone:'Add a name and protein to a product to save it.',
+    saveAllOk:(n,k)=>`Saved ${n} product${n>1?'s':''} ✓${k?` (${k} skipped: needs a name and protein)`:''}`,
+    switchedG:'Switched to "protein per scoop" mode for this product.',
+    storeFail:'Could not save. Your browser is blocking storage.',
+    /* sign-up pop-up */
+    authTitle:'Want a heads-up when protein prices drop?',
+    authSub:'Leave your phone number or email and I will tell you when prices fall and when new videos go up. This is optional, and your comparison stays right here either way.',
+    lPhone:'Phone number <span>(optional if email is entered)</span>', lEmail:'Email address <span>(optional if phone is entered)</span>',
+    phPhone:'e.g. 9876543210', phEmail:'e.g. name@example.com',
+    consent:'I agree that Aditya can store my phone/email in a private Google Sheet and use it only to send me updates about protein prices and new videos. I can ask for it to be deleted any time via the YouTube channel @Stillfiguringitoutwithadi.',
+    authGo:'Save my details & continue', authSkip:'Skip, just use the calculator', once:'We\'ll only ask once per device.',
+    eNone:'Please enter a phone number or an email address (or both).', ePhone:'Please enter a valid phone number.', eEmail:'Please enter a valid email address.',
+    eConsent:'Please tick the box to agree, or tap "Skip" to use the calculator without sharing details.',
+    eSend:'We couldn’t send your details from this page, so nothing was saved. Please try again later, or tap "Skip".',
+    thanks:'Thanks! Details saved.', signOut:'Sign out', signOutSure:'Sign out of this device?',
+    privacy:'The calculator runs in your browser. The prices and product details you type are not sent to me; if you save products, they are kept only in your own browser. If you choose to leave your phone number or email (optional), it is sent to a private Google Sheet that only I can see and used only to send you updates about protein prices and new videos. I don\'t sell or share it. To have it deleted, message me via the YouTube channel @Stillfiguringitoutwithadi. When you click a Buy button you go to Amazon.in, which may set its own cookies and collect its own data under Amazon\'s privacy notice.',
+  },
+  hi:{
+    assocTop:'Amazon Associate hone ke naate main qualifying purchases par kamai karta hoon. Buy links affiliate links hain.',
+    fAffBody:'Amazon Associate hone ke naate main qualifying purchases par kamai karta hoon. Is page ke Buy buttons Amazon affiliate links hain. Tumhe koi extra paisa nahi lagta.',
+    fPrivH:'Privacy', fResH:'Results ke baare mein', fAffH:'Affiliate links', howSum:'Ye kaise kaam karta hai',
+    lede2:'Har tub ke label se chaar numbers bharo. Ek scoop ka daam, kaunsa protein paise ke hisaab se zyada deta hai, aur roz ke protein ka har mahine ka kharcha dikhega.',
+    shopHead:'Kharidna hai? Apna protein type chuno', shopNote:'<b>Ye Amazon affiliate links hain.</b> Amazon Associate hone ke naate main qualifying purchases par kamai karta hoon. Tumhe wahi daam dena padta hai.',
+    resultsNote:'Result poori tarah tumhare daale numbers par depend karta hai. Jo product tumhe mile uska label zaroor check karo. Daam aksar badalte hain: kharidne se pehle Amazon par daam dekho. Ek scoop ka protein batch ke hisaab se badal sakta hai, isliye ye label ke hisaab se compare karta hai. "Ande" mein ek bade ande ka lagbhag 6 g protein maana hai. Ye ek price tool hai, medical ya diet salah nahi.',
+    dailyHead:'Roz kitna protein lete ho?', dmLabel:'Roz ka intake kaise gino', dmScoops:'Scoops / din', dmGrams:'Protein ke grams / din', gpdLabel:'Shake se roz protein (g)', spdLabel:'Scoops / din',
+    scoopOpt:n=>`${n} scoop`, recChip:g=>`⭐ ${g} g · recommended`, askHead:'Ek chhota sawaal 👇', seeRes:'Mera comparison dekho ↓',
+    askText:(items,rec,spd)=>`Tumhare products ke ek scoop mein alag protein hai (${items}), isliye "per scoop" compare karna theek nahi. <b>Roz shake se kitne gram protein chahiye?</b>${rec?` Humne <b>${rec.g} g</b> bhar diya (zyada protein wale ${rec.name} ke ${spd} scoop). Chaaho to badal do.`:''}`,
+    rvSide:'Saath saath', rvList:'Upar se neeche', perGword:'har g protein ka',
+    assumeG:g=>`Kharcha har product se roz ${g} g protein ke hisaab se hai, 30 din ke mahine aur 365 din ke saal ke saath.`,
+    assumeS:(n,g,l)=>`Kharcha har product ke roz ${n} scoop ke hisaab se hai. Bachat same protein par: roz ${g} g (jo ${n} scoop ${l} se milta hai).`,
+    dayTxt:(isG,n)=>isG?`roz ${n} g protein`:`roz ${n} scoop`,
+    lSave:(y,m,w)=>`Tumhe saal ka <b>${y}</b> bachega · mahine ka ${m}<br><small>${w} ke muqable, same protein ke liye</small>`,
+    lPay:(y,m,d,b)=>`Tum saal ka <b>+${y}</b> dete ho · mahine ka +${m}<br><small>${b} se har g protein +${d}</small>`,
+    lSame:'Protein ke hisaab se same daam',
+    lMeta:(yr,ps,pro,n)=>`${yr}/saal · ${ps} ek scoop · ${pro} g protein ek scoop mein · ${n} servings ek pack mein`,
+    brand:'Still figuring it out with Adi',
+    title:'Tumhare protein ka ek scoop asal mein kitne ka hai',
+    lede:'Label ke numbers daalo. Protein ke har gram ka asli daam dekho.',
+    hLabel:'Label se bharo', hLabelSub:'Price dukaan se, baaki nutrition table se.',
+    hAnswer:'Jawab',
+    hCal:'Roz ke protein ka kharcha', tMonth:'Mahina', tYear:'Saal',
+    subM:'Har din har product se roz ke protein ka kharcha, andar uska daam. Din mein daam round kiya hai; total exact daam se.',
+    subY:'Mahine ke asli dino ke hisaab se. Mahine pe tap karo, khul jayega.',
+    fPrice:'Tub ka daam', fPack:'Tub size', fServ:'Serving size (1 scoop)', fPro:'1 serving mein protein', fPct:'Protein %',
+    pmLabel:'Protein kaise bharoge', pmG:'Ek scoop mein protein (g)', pmPct:'Protein %',
+    packTip:'1 = 1 kg, 500 = 500 g, ya 2 lb likho', packRead:s=>`Samjha: ${s}`,
+    namePh:l=>`Protein ${l} ka naam`,
+    add:'+ Ek aur protein', maxHint:'Zyada se zyada 4 products', example:'Example bharo', clear:'Sab saaf karo', remove:'Hatao',
+    protein:'protein', cScoop:g=>`1 scoop (${g} g powder)`, cFair:'25 g protein ka · isi se winner tay',
+    perG:p=>`${p} har g protein ka`,
+    cPack:n=>`poora tub · ${n} din chalega`, cMonth:(m,d)=>`${m}, ${d}`,
+    scoopsWord:'scoops', daysWord:'din', bestNote:'best deal', cheap:'Protein ke hisaab se sabse sasta', pricey:'Protein ke hisaab se sabse mehenga',
+    eggs:(g,n)=>`${g} g protein ≈ ${n} ${n==1?'anda':'ande'}`,
+    pctLine:p=>`Scoop ka bhara hissa protein hai, powder ka ${p}%`,
+    pick:l=>`<b>${l}</b> better deal hai`, save:s=>`Saal ka ${s} bachega`,
+    saveSub:(l,g,n,isG)=>isG?`Same protein ke liye: roz ${g} g`:`Utna hi protein jitna roz ${l} ke ${n} scoop mein (${g} g)`,
+    trap:(l,g)=>`${l} ka scoop sasta hai, par usme sirf ${g} g protein hai, isliye har gram protein mehenga padta hai.`,
+    tie:'Dono ka protein ke hisaab se same daam hai',
+    one:'Compare karne ke liye doosra protein daalo', oneHead:(n,p)=>`<b>${n}</b> ka ek scoop ${p}`,
+    oneSub:p=>`Roz ek scoop ka is mahine ${p} lagega`,
+    none:'Jawab dekhne ke liye ek protein bharo',
+    errMissing:'Price, tub size, serving size aur protein bharo',
+    errPro:'1 serving ka protein serving size se zyada nahi ho sakta. Label check karo.',
+    nextPack:'Agla tub, aaj se isi roz ki matra par', on:(l,d)=>`${l}: ${d}`,
+    wk:['Som','Mangal','Budh','Guru','Shukra','Shani','Ravi'],
+    prev:'Pichla', next:'Agla',
+    results:'Sirf result', inputs:'Inputs dikhao',
+    buyHead:'Pasand aaya? Amazon pe dekho', yearAll:y=>`Poora ${y}`,
+    proGot:'g protein milega',
+    loadPh:'📂 Product kholo…', loadNone:'📂 Abhi koi saved product nahi', upd:'✏️ Update', del:'🗑 Hatao', sure:'Pakka?',
+    saveRow:'💾 Mere products mein save', saveAll:'💾 Sab save karo',
+    tipUpd:'Is product ke badlav saved product mein save karo', tipDel:'Ise saved products se hatao', tipLoadFirst:'Pehle ek saved product kholo',
+    needName:'Pehle is product ka naam daalo, taaki baad mein mil jaye.', needPro:'Pehle protein bharo.',
+    savedNew:n=>`“${n}” save ho gaya ✓ Agli baar “Product kholo” se chuno.`, savedUpd:n=>`“${n}” update ho gaya ✓`,
+    updated:n=>`“${n}” update ho gaya ✓`, dupName:'Is naam ka ek aur saved product pehle se hai.',
+    loaded:n=>`“${n}” khul gaya. Aaj ka daam daalo.`, deleted:n=>`“${n}” saved products se hat gaya.`,
+    saveAllNone:'Save karne ke liye naam aur protein daalo.',
+    saveAllOk:(n,k)=>`${n} product save hue ✓${k?` (${k} chhoote: naam aur protein chahiye)`:''}`,
+    switchedG:'Is product ke liye "ek scoop mein protein" mode laga diya.',
+    storeFail:'Save nahi ho paya. Browser storage block kar raha hai.',
+    authTitle:'Protein ke daam girein to khabar chahiye?',
+    authSub:'Apna phone number ya email daalo, daam girne aur naye videos aane par main bata dunga. Ye optional hai, tumhara comparison yahin rahega.',
+    lPhone:'Phone number <span>(email daala ho to optional)</span>', lEmail:'Email address <span>(phone daala ho to optional)</span>',
+    phPhone:'jaise 9876543210', phEmail:'jaise name@example.com',
+    consent:'Main maanta/maanti hoon ki Aditya mera phone/email ek private Google Sheet mein rakh sakta hai aur sirf protein ke daam aur naye videos ki update bhejne ke liye use karega. Main kabhi bhi YouTube channel @Stillfiguringitoutwithadi par message karke ise delete karwa sakta/sakti hoon.',
+    authGo:'Details save karo aur aage badho', authSkip:'Skip karo, bas calculator chalao', once:'Hum ek device pe sirf ek baar poochhenge.',
+    eNone:'Phone number ya email address (ya dono) daalo.', ePhone:'Sahi phone number daalo.', eEmail:'Sahi email address daalo.',
+    eConsent:'Box tick karke haan kaho, ya "Skip" dabao aur bina details diye calculator chalao.',
+    eSend:'Is page se tumhari details bhej nahi paaye, isliye kuch save nahi hua. Baad mein dobara try karo, ya "Skip" dabao.',
+    thanks:'Shukriya! Details save ho gayi.', signOut:'Sign out', signOutSure:'Is device se sign out?',
+    privacy:'Calculator tumhare browser mein chalta hai. Jo prices aur product details tum daalte ho wo mujhe nahi bheje jaate; agar tum products save karte ho to wo sirf tumhare apne browser mein rakhe jaate hain. Agar tum apna phone number ya email dete ho (optional), to wo ek private Google Sheet mein jata hai jo sirf mujhe dikhti hai aur sirf protein ke daam aur naye videos ki update bhejne ke liye use hota hai. Main use bechta ya share nahi karta. Delete karwane ke liye YouTube channel @Stillfiguringitoutwithadi par message karo. Buy button dabane par tum Amazon.in par jaate ho, jo apni cookies laga sakta hai aur Amazon ke privacy notice ke hisaab se apna data le sakta hai.',
   }
- }catch(e){}
-}
-function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({pm:S.pm,dm:S.dm,spd:S.spd,gpd:S.gpd}))}catch(e){}}
-function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'null');if(p){S.pm=p.pm||S.pm;S.dm=p.dm||S.dm;S.spd=+p.spd||S.spd;S.gpd=+p.gpd||S.gpd}}catch(e){}}
+};
+T.en.days=n=>`${n} days`;T.hi.days=n=>`${n} din`;
 
-function libDesc(p){
- const bits=[];
- if(+p.protein>0)bits.push(fmtG(+p.protein)+' g protein/scoop');
- else if(+p.pct>0)bits.push(fmtG(+p.pct)+'% protein');
- if(+p.scoop>0)bits.push(fmtG(+p.scoop)+' g scoop');
- if(+p.servings>0)bits.push(p.servings+' servings');
- if(+p.pack>0)bits.push(p.pack+' '+(p.unit||'kg')+' pack');
- return bits.join(' · ');
+/*PURE-START*/
+const MAX_PRODUCTS=4;
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)?n:NaN};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const fmt=n=>String(Math.round(n*10)/10);
+const round1=n=>Math.round(n*10)/10;
+const daysIn=(y,m)=>new Date(y,m+1,0).getDate();
+const LETTERS=['A','B','C','D'];
+const canAdd=n=>n<MAX_PRODUCTS;
+const countAttr=n=>String(Math.min(MAX_PRODUCTS,Math.max(1,n|0)));
+/* grams of protein for N days: under 1000 g show grams, otherwise kg with one decimal */
+function proteinTxt(g){
+  const r=Math.round(g);
+  if(r>=1000) return (Math.round(g/100)/10).toFixed(1)+' kg';
+  return r+' g';
 }
-function renderLib(){}   /* saved products are picked from the "Load product" dropdown on each product */
-function convertRows(to){
- S.rows.forEach(r=>{const sc=+r.scoop;
-  if(to==='pct'&&+r.protein>0&&sc>0)r.pct=String(round1(r.protein/sc*100));
-  if(to==='g'&&+r.pct>0&&sc>0)r.protein=String(round1(r.pct*sc/100));
- });
+/* tub size: the unit is read from what you type */
+function packG(v){
+  const s=String(v).toLowerCase(), n=num(s);
+  if(!(n>0)) return NaN;
+  if(/lb|pound/.test(s)) return n*453.592;
+  if(/kg|kilo/.test(s)) return n*1000;
+  if(/g/.test(s)) return n;
+  return n<=10?n*1000:n;
 }
-function setPm(pm){
- if(pm!==S.pm)convertRows(pm);
- S.pm=pm;document.querySelectorAll('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===pm));savePrefs();
+const packLabel=v=>{const g=packG(v);if(!(g>0))return '';return g>=1000?(Math.round(g/10)/100)+' kg':Math.round(g)+' g'};
+const blank=()=>({name:'',price:'',pack:'',scoop:'',pro:'',pct:'',libId:null});
+function migrate(it){ // older saves had a separate kg / g unit
+  const o={name:it.name||'',price:it.price||'',pack:it.pack||'',scoop:it.scoop||'',pro:it.pro||'',pct:it.pct||'',libId:it.libId||null}, n=num(o.pack);
+  if(it.unit==='g'&&n>0&&n<=10) o.pack=o.pack+' g';
+  else if(it.unit==='kg'&&n>10) o.pack=o.pack+' kg';
+  return o;
+}
+const proOf=(it,pm)=>pm==='pct'?(num(it.pct)/100)*num(it.scoop):num(it.pro);
+function calc(it,pm){
+  pm=pm||'g';
+  const price=num(it.price), pack=packG(it.pack), scoop=num(it.scoop), pro=proOf(it,pm);
+  const filled=[price,pack,pro,scoop].every(n=>n>0);
+  const touched=[it.price,it.pack,it.pro,it.pct,it.scoop].some(v=>String(v).trim()!=='');
+  if(!filled) return {valid:false,touched,err:'errMissing'};
+  if(pro>scoop+1e-9) return {valid:false,touched,err:'errPro'};
+  const scoops=pack/scoop, perScoop=price/scoops, perG=price/(scoops*pro);
+  return {valid:true,price,scoop,scoops,perScoop,perG,pro,pct:pro/scoop,eggs:Math.max(1,Math.round(pro/6)),fair25:perG*25,lasts:Math.max(1,Math.floor(scoops))};
+}
+/* cheapest per gram of protein is green, priciest is red, the ones between stay bone greys */
+const NEUT=['#cfc6b6','#b3ab9d','#8f887d','#5c574f'], NTEXT=['#161513','#161513','#161513','#ede6d8'];
+function rankAll(items,pm){
+  const rows=items.slice(0,MAX_PRODUCTS).map((it,i)=>({it,i,L:LETTERS[i],name:it.name.trim()||('Protein '+LETTERS[i]),r:calc(it,pm)}));
+  const ok=rows.filter(x=>x.r.valid).sort((a,b)=>a.r.perG-b.r.perG);
+  const lo=ok.length?ok[0].r.perG:0, hi=ok.length?ok[ok.length-1].r.perG:0, eps=1e-9*Math.max(1,hi);
+  const differ=ok.length>1&&hi-lo>eps;
+  ok.forEach((x,k)=>{
+    x.tier=!differ?'':(x.r.perG-lo<=eps?'good':(hi-x.r.perG<=eps?'bad':''));
+    x.fill=x.tier==='good'?'#4ADE80':x.tier==='bad'?'#F87171':NEUT[Math.min(k,3)];
+    x.text=x.tier==='good'?'#0b2a14':x.tier==='bad'?'#2d0b0b':NTEXT[Math.min(k,3)];
+    x.best=x.tier==='good';
+  });
+  return {rows,ok};
+}
+const yearSave=(best,worst,dp)=>(worst.r.perG-best.r.perG)*dp*365;
+/* what a day costs: one scoop x scoops, or the same grams of protein from every product */
+const perDay=(x,dm,spd,gpd)=>dm==='grams'?x.r.perG*gpd:x.r.perScoop*spd;
+const dailyPro=(x,dm,spd,gpd)=>dm==='grams'?gpd:x.r.pro*spd;
+const lastsDays=(x,dm,spd,gpd)=>Math.max(1,Math.floor(dm==='grams'?x.r.scoops*x.r.pro/gpd:x.r.scoops/spd));
+function recGpd(items,pm,spd){let b=null;items.forEach((r,i)=>{const p=proOf(r,pm);if(p>0&&(!b||p>b.p))b={p,name:(r.name||'').trim()||('Protein '+LETTERS[i])}});return b?{v:round1(b.p*spd),p:b.p,name:b.name}:null}
+function proteinSig(ok){const p=ok.map(x=>x.r.pro);return {spread:p.length>1?Math.max(...p)-Math.min(...p):0,sig:p.map(v=>v.toFixed(1)).join('|')}}
+
+/* protein % <-> grams per scoop */
+function convertRows(items,to){
+  items.forEach(r=>{const sc=num(r.scoop);
+    if(to==='pct'&&num(r.pro)>0&&sc>0) r.pct=String(round1(num(r.pro)/sc*100));
+    if(to==='g'&&num(r.pct)>0&&sc>0) r.pro=String(round1(num(r.pct)*sc/100));
+  });
 }
 /* a product saved with only "protein per scoop" can't be used in % mode without a scoop size */
-function fitModeTo(r){
- if(S.pm==='pct'&&!(+r.pct>0&&+r.scoop>0)&&+r.protein>0){setPm('g');showToast('Switched to "protein per scoop" mode for this product.')}
- else if(S.pm==='g'&&!(+r.protein>0)&&+r.pct>0&&+r.scoop>0){r.protein=String(round1(r.pct*r.scoop/100))}
+function fitModeTo(r,pm){
+  if(pm==='pct'&&!(num(r.pct)>0&&num(r.scoop)>0)&&num(r.pro)>0) return {pm:'g',toast:'switchedG'};
+  if(pm==='g'&&!(num(r.pro)>0)&&num(r.pct)>0&&num(r.scoop)>0) r.pro=String(round1(num(r.pct)*num(r.scoop)/100));
+  return {pm,toast:null};
 }
 
-/* ---------- product rows ---------- */
-const unitTxt=k=>k==='pct'?'%':k==='pack'?' kg':' g';
-const chips=(r,k)=>QP[k]?`<div class="qp" role="group" aria-label="Quick picks">${QP[k].map(v=>`<button type="button" data-qp="${k}" data-v="${v}" class="${chipOn(r,k,v)?'on':''}">${v}${unitTxt(k)}</button>`).join('')}</div>`:'';
-const chipOn=(r,k,v)=>r[k]!==''&&+r[k]===v&&(k!=='pack'||r.unit==='kg');
-const field=(r,k,l,ph)=>`<div><label class="f" for="${k}${r.id}">${l}</label><input type="number" id="${k}${r.id}" data-k="${k}" inputmode="decimal" min="0" step="any" value="${esc(r[k])}" placeholder="e.g. ${ph}">${chips(r,k)}</div>`;
-const packField=r=>`<div><label class="f" for="pack${r.id}">Pack size</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="pack${r.id}" data-k="pack" inputmode="decimal" min="0" step="any" value="${esc(r.pack)}" placeholder="e.g. 1"><select data-k="unit" id="unit${r.id}" aria-label="Pack size unit" style="width:84px">${['g','kg','lb'].map(u=>`<option${r.unit===u?' selected':''}>${u}</option>`).join('')}</select></div>${chips(r,'pack')}</div>`;
-function rowsHTML(){
- const linked=r=>!!r.libId&&LIB.some(p=>p.id===r.libId);
- const opts=r=>LIB.length?`<option value="">📂 Load product…</option>${LIB.map(p=>`<option value="${esc(p.id)}"${r.libId===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}`:'<option value="">📂 No saved products yet</option>';
- const loadBox=(r,i)=>{const on=linked(r);return `<div class="loadbox"><select class="loadsel" data-load="${r.id}" aria-label="Load a saved product into product ${i+1}"${LIB.length?'':' disabled'}>${opts(r)}</select>
-<div class="loadact"><button type="button" class="act upd" data-rowupd="${r.id}"${on?'':' disabled'} title="${on?'Save the changes in this product to your saved product':'Load a saved product first'}">✏️ Update</button><button type="button" class="act del" data-rowdel="${r.id}"${on?'':' disabled'} title="${on?'Delete this from your saved products':'Load a saved product first'}">🗑 Delete</button></div></div>`};
- $('#rows').innerHTML=S.rows.map((r,i)=>{
-  const g=S.pm==='g',moreOpen=(g&&r.scoop)||r.pack;
-  return `<div class="prod" data-row="${r.id}">
-<div class="rh"><b>Product ${i+1}</b><div class="row" style="gap:8px;align-items:flex-start">${loadBox(r,i)}${S.rows.length>1?`<button class="chip sm" type="button" data-rm="${r.id}" aria-label="Remove product ${i+1}">Remove</button>`:''}</div></div>
-<div class="fields">
-<div><label class="f" for="name${r.id}">Name</label><input type="text" id="name${r.id}" data-k="name" value="${esc(r.name)}" placeholder="e.g. brand and flavour"></div>
-${g?field(r,'protein','Protein per scoop (g)','24'):field(r,'pct','Protein %','78')+field(r,'scoop','Serve size (g)','31')}
-${field(r,'servings','No. of servings per pack','33')}${field(r,'price','Pack price you see (₹)','2499')}
-</div>
-<details class="more"${moreOpen?' open':''}><summary>More details (optional)</summary><div class="fields more-fields">${g?field(r,'scoop','Serve size (g)','31'):''}${packField(r)}</div><p class="meta" style="margin:6px 0 0">Entering pack size and serve size calculates no. of servings automatically.</p></details>
-<p class="warn" id="w${r.id}" hidden>Protein per scoop can’t be more than the serve size. Please check the numbers.</p>
-<div class="rowfoot"><button class="chip sm" type="button" data-saverow="${r.id}">💾 Save to my products</button></div></div>`}).join('');
- renderGpdChips();
+/* saved products library: pure list operations (storage is separate) */
+function snapshot(it,pm){
+  const o={name:String(it.name||'').trim(),pro:String(it.pro||''),pct:String(it.pct||''),scoop:String(it.scoop||''),pack:String(it.pack||'')}, sc=num(o.scoop);
+  if(pm==='pct'){if(num(o.pct)>0&&sc>0)o.pro=String(round1(num(o.pct)*sc/100))}
+  else{if(num(o.pro)>0&&sc>0)o.pct=String(round1(num(o.pro)/sc*100))}
+  return o;
 }
-function refreshChips(rowEl,r){
- rowEl.querySelectorAll('[data-qp]').forEach(b=>b.classList.toggle('on',chipOn(r,b.dataset.qp,+b.dataset.v)));
+const keyOf=n=>String(n||'').trim().toLowerCase();
+function upsertLib(lib,o,id){
+  const found=lib.find(p=>keyOf(p.name)===keyOf(o.name));
+  if(found){const e=Object.assign({},found,o);return {lib:lib.map(p=>p===found?e:p),res:'updated',entry:e}}
+  const e=Object.assign({id},o);
+  return {lib:[e].concat(lib),res:'added',entry:e};
 }
-function afterRowChange(r,k){
- if(k==='scoop'||k==='pack'||k==='unit'){
-  const autoN=calcServingsFromPack(r.pack,r.unit,r.scoop);
-  if(autoN!=null){r.servings=autoN;const s=$('#servings'+r.id);if(s)s.value=autoN}
- }
- const sc=+r.scoop,w=$('#w'+r.id);if(w)w.hidden=!(sc>0&&proOf(r)>sc);
- const rowEl=document.querySelector(`[data-row="${r.id}"]`);if(rowEl)refreshChips(rowEl,r);
- if(k==='protein'||k==='pct'||k==='scoop'||k==='name')renderGpdChips();
- if(S.show)renderResults();
+function updateLibEntry(lib,id,o){
+  const p=lib.find(x=>x.id===id); if(!p) return {lib,err:'gone'};
+  if(lib.some(x=>x!==p&&keyOf(x.name)===keyOf(o.name))) return {lib,err:'dupName'};
+  const e=Object.assign({},p,o);
+  return {lib:lib.map(x=>x===p?e:x),entry:e};
 }
-const required=()=>S.pm==='g'?['protein','servings','price']:['pct','scoop','servings','price'];
-/* after a quick pick: jump to the next empty field, or to the daily-protein question when everything is filled */
-function focusNext(r){
- const order=S.rows.slice(S.rows.indexOf(r)).concat(S.rows.slice(0,S.rows.indexOf(r)));
- for(const row of order){for(const k of required()){if(!(+row[k]>0)){const el=$('#'+k+row.id);if(el){el.focus();return}}}}
- if(!checkComplete())$('#go').focus();
+const deleteLib=(lib,id)=>lib.filter(p=>p.id!==id);
+/* old library entries (protein / unit / servings) and ours both come out in our shape */
+function normLib(p){
+  if(!p||typeof p!=='object'||!String(p.name||'').trim()) return null;
+  const old=('protein' in p)||('unit' in p)||('servings' in p);
+  let pro=old?String(p.protein||''):String(p.pro||''), pct=String(p.pct||''), scoop=String(p.scoop||''), pack=String(p.pack||'');
+  if(old){
+    if(num(p.pack)>0) pack=String(p.pack)+' '+(p.unit||'kg');
+    else if(num(p.servings)>0&&num(p.scoop)>0) pack=String(round1(num(p.servings)*num(p.scoop)))+' g';
+    else pack='';
+  }
+  if(!(num(pro)>0)&&num(pct)>0&&num(scoop)>0) pro=String(round1(num(pct)*num(scoop)/100));
+  if(!(num(pct)>0)&&num(pro)>0&&num(scoop)>0) pct=String(round1(num(pro)/num(scoop)*100));
+  return {id:typeof p.id==='string'&&p.id?p.id:'',name:String(p.name).trim().slice(0,60),pro,pct,scoop,pack};
 }
-
-/* ---------- "how much protein per day?" prompt ---------- */
-const allComplete=()=>S.rows.length>=2&&S.rows.every(r=>calcRow(r));
-function proteinSig(){const p=getItems().map(x=>x.pro);return{spread:p.length>1?Math.max(...p)-Math.min(...p):0,sig:p.map(v=>v.toFixed(1)).join('|')}}
-function checkComplete(force){
- if(!force&&!allComplete())return false;
- if(getItems().length<2)return false;
- const {spread,sig}=proteinSig();
- if(spread>=1&&S.askedSig!==sig){askProtein(sig);return true}
- return false;
+function cleanLib(raw,mkId){
+  if(!Array.isArray(raw)) return [];
+  const out=[];
+  raw.forEach(p=>{const n=normLib(p);if(!n)return;if(!n.id)n.id=mkId();if(!out.some(x=>keyOf(x.name)===keyOf(n.name)))out.push(n)});
+  return out;
 }
-function askProtein(sig){
- S.askedSig=sig;S.dm='grams';
- const rec=recGpd();if(rec)S.gpd=rec.v;
- savePrefs();syncDailyIntakeUI();
- const items=getItems();
- $('#askTxt').innerHTML=`Your products give different protein per scoop (${items.map(x=>`${esc(x.name)}: <b>${fmtG(x.pro)} g</b>`).join(', ')}), so comparing "per scoop" isn't fair. <b>How many grams of protein do you want from your shake every day?</b>${rec?` We've filled in <b>${fmtG(rec.v)} g</b> (${S.spd} scoop${S.spd>1?'s':''} of the higher-protein one, ${esc(rec.name)}). Change it if you like.`:''}`;
- $('#askBox').hidden=false;
- S.show=true;renderResults();
- const g=$('#gpd');
- g.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- setTimeout(()=>{g.focus({preventScroll:true});g.select()},300);
- g.classList.add('pulse');setTimeout(()=>g.classList.remove('pulse'),3500);
-}
-function scrollToResults(){setTimeout(()=>{const el=$('#results');if(el)el.scrollIntoView({behavior:'smooth'})},80)}
-
-/* ---------- results ---------- */
-function equivHTML(gap){
- const fl=(v,s)=>Math.floor(v/s+1e-9)*s;
- const nf=q=>(Number.isInteger(q)?q:q.toFixed(1)).toLocaleString('en-IN');
- const rng=(a,b,f)=>a===b?f(b):a<=0?'up to '+f(b):f(a)+'–'+f(b);
- const picks=EQUIV.map(e=>{const a=fl(gap/e.hi,e.step),b=fl(gap/e.lo,e.step);return b>=e.step?Object.assign({a,b},e):null}).filter(Boolean).slice(0,4);
- if(!picks.length)return '';
- const g=n=>Math.round(n).toLocaleString('en-IN');
- const kg=n=>(Math.round(n*10)/10).toLocaleString('en-IN');
- return `<div class="eqh">That extra ${inr0(gap)} a year could buy you:</div><div class="eq">${picks.map(e=>`<div><span class="ei" aria-hidden="true">${e.icon}</span><b>${rng(e.a,e.b,nf)}${e.unit?' '+e.unit:''}</b>${esc(e.name)}${e.protein?`<small>≈ ${e.b*e.protein>=1000?rng(e.a*e.protein/1000,e.b*e.protein/1000,kg)+' kg':rng(e.a*e.protein,e.b*e.protein,g)+' g'} protein</small>`:''}</div>`).join('')}</div><p class="meta" style="margin:6px 0 0;font-size:.78rem">Ranges use approx. low and high prices. They vary by city and brand.</p>`;
-}
-function renderResults(){
- const box=$('#results');
- if(!S.show){box.innerHTML='';return}
- const items=getItems();
- if(items.length<2){
-  box.innerHTML=`<div class="panel"><h2>2. Your comparison</h2><p class="meta" style="margin:0">${items.length?'Add one more product to see which is cheaper and how much you save.':'Fill in price, no. of servings and protein for at least two products to compare them.'}</p></div>`;return;
- }
- const isGrams=S.dm==='grams';
- const sorted=[...items].sort((a,b)=>a.pg-b.pg),best=sorted[0],worst=sorted[sorted.length-1];
- const same=worst.pg-best.pg<1e-9;
- const dailyPro=isGrams?S.gpd:best.pro*S.spd;   // extra cost is always compared for the SAME amount of protein
- const spend=x=>isGrams?x.pg*S.gpd:x.ps*S.spd;
- sorted.forEach((x,i)=>{
-  x.sy_cost=spend(x)*365;
-  x.xm=(x.pg-best.pg)*dailyPro*30;
-  x.xy=(x.pg-best.pg)*dailyPro*365;
-  x.st=same?'mid':i===0?'win':i===sorted.length-1?'lose':'mid';
-  x.rank=i+1;
- });
- const ext=(f,hiGood)=>{const v=items.map(x=>x[f]).filter(v=>v!=null);if(v.length<2)return null;const a=Math.max(...v),b=Math.min(...v);return a-b<1e-9?null:{good:hiGood?a:b,bad:hiGood?b:a}};
- const cl=(v,e)=>!e||v==null?'':Math.abs(v-e.good)<1e-9?' class="best"':Math.abs(v-e.bad)<1e-9?' class="worst"':'';
- const E={pg:ext('pg'),sy:ext('sy_cost'),ps:ext('ps'),pro:ext('pro',1),pct:ext('pct',1)};
- const dd=(l,v,c)=>`<div><dt>${l}</dt><dd${c||''}>${v}</dd></div>`;
- const badge=x=>x.st==='win'?'<span class="rk win">🏆 Best value</span>':x.st==='lose'?'<span class="rk lose">💸 Most expensive</span>':`<span class="rk">#${x.rank}</span>`;
- const extra=x=>same?'<div class="xtra">Same cost per gram of protein</div>'
-  :x.st==='win'?`<div class="xtra win">Saves you <b>${inr0(worst.xy)}/year</b> · ${inr0(worst.xm)}/month<br><small>vs ${esc(worst.name)}, for the same protein</small></div>`
-  :`<div class="xtra ${x.st}">You pay <b>+${inr0(x.xy)}/year</b> · +${inr0(x.xm)}/month<br><small>+${inr(x.pg-best.pg)} per g protein vs ${esc(best.name)}</small></div>`;
- const costLabel=isGrams?`Yearly cost (${S.gpd} g protein/day)`:`Yearly cost (${S.spd} scoop${S.spd>1?'s':''}/day)`;
- const cols=`<div class="cols">${sorted.map(x=>`<div class="pc ${x.st}">${badge(x)}<h3>${esc(x.name)}</h3>
-<div class="big">${inr(x.pg)}<small>per gram of protein</small></div>${extra(x)}
-<dl>${dd('Price per g protein',inr(x.pg),cl(x.pg,E.pg))}${dd(costLabel,inr0(x.sy_cost)+'/yr',cl(x.sy_cost,E.sy))}
-${dd('Price per scoop',inr(x.ps),cl(x.ps,E.ps))}${dd('Protein per scoop',fmtG(x.pro)+' g',cl(x.pro,E.pro))}${dd('Protein %',x.pct==null?'—':x.pct.toFixed(0)+'%',cl(x.pct,E.pct))}${dd('No. of servings',x.n.toFixed(0))}${dd('Pack price',inr(x.price))}</dl></div>`).join('')}</div>`;
- const list=`<ol class="rank">${sorted.map(x=>`<li class="lrow ${x.st}"><div class="lt">${badge(x)}<b>${esc(x.name)}</b><span class="lv">${inr(x.pg)}<small>per g protein</small></span></div>
-<div class="track" aria-hidden="true"><div class="fill ${x.st}" style="width:${Math.max(6,x.pg/worst.pg*100)}%"></div></div>
-${extra(x)}<div class="ls">${inr0(x.sy_cost)}/year · ${inr(x.ps)} per scoop · ${fmtG(x.pro)} g protein per scoop · ${x.n.toFixed(0)} servings per pack</div></li>`).join('')}</ol>`;
- const seg=(a,l)=>`<div class="seg" role="group">${l.map(([v,t])=>`<button type="button" data-${a}="${v}" aria-pressed="${S[a]===v}">${t}</button>`).join('')}</div>`;
- const verdict=same
-  ?`<div class="verdict same"><div class="vk">These cost the same per gram of protein</div><div class="vn">${sorted.map(x=>esc(x.name)).join(' = ')}</div><div>${inr(best.pg)} per gram of protein</div></div>`
-  :`<div class="verdict"><div class="vk">🏆 Best value for you: lowest price per gram of protein</div><div class="vn">${esc(best.name)}</div>
-<div><b>${inr(best.pg)}</b> per gram of protein · <b>${inr0(best.sy_cost)}</b>/year</div>
-<div class="vsave">Picking it over <b>${esc(worst.name)}</b> saves you <b>${inr0(worst.xy)} a year</b> (${inr0(worst.xm)} a month).</div>
-${equivHTML(worst.xy)}</div>`;
- box.innerHTML=`<div class="panel">
-<div class="row" style="justify-content:space-between"><h2 style="margin:0">2. Your comparison</h2>
-<div class="row">${seg('view',[['side','Side by side'],['list','Top to bottom']])}</div></div>
-${verdict}
-${S.view==='side'?cols:list}
-<p class="meta">Extra cost is worked out for the <b>same amount of protein: ${fmtG(dailyPro)} g a day</b>${isGrams?'':` (what ${S.spd} scoop${S.spd>1?'s':''} of ${esc(best.name)} gives you)`}, with 30-day months and 365-day years.</p></div>`;
+/* one-time import of what Adi saved in the older page: read(key) returns the stored string or null */
+function importOld(read,lib,mkId){
+  let out=lib.slice(), prefs=null;
+  try{
+    cleanLib(JSON.parse(read('protein_calc_library')||'[]'),mkId).forEach(n=>{if(!out.some(x=>keyOf(x.name)===keyOf(n.name)))out.push(n)});
+  }catch(e){}
+  try{
+    const raw=read('protein_calc_saved_products');
+    if(raw){
+      const p=JSON.parse(raw);
+      (p&&p.rows||[]).forEach((r,i)=>{
+        if(!(num(r.protein)>0||num(r.pct)>0)) return;
+        const n=normLib(Object.assign({},r,{name:(r.name||'').trim()||'Saved product '+(i+1),id:''}));
+        if(n&&!out.some(x=>keyOf(x.name)===keyOf(n.name))){n.id=mkId();out.push(n)}
+      });
+      if(p&&p.pm) prefs={pm:p.pm==='pct'?'pct':'g'};
+    }
+  }catch(e){}
+  try{const q=JSON.parse(read('protein_calc_prefs')||'null');if(q&&q.pm)prefs={pm:q.pm==='pct'?'pct':'g'}}catch(e){}
+  return {lib:out,prefs};
 }
 
-function renderShop(){
- $('#shop').innerHTML=`<h2>Ready to buy? Pick your protein type</h2>
-<p class="note" style="margin-top:0"><b>These are Amazon affiliate links.</b> As an Amazon Associate I earn from qualifying purchases. You pay the same price.</p>
-<div class="shopgrid">${CATS.map((c,i)=>buy(c,'Buy '+c.label+' on Amazon',i<3)).join('')}</div>`;
+/* sign-up pop-up */
+function validateLead(phone,email,consent){
+  phone=(phone||'').trim();email=(email||'').trim();
+  if(!phone&&!email) return 'eNone';
+  if(phone&&!/^\+?[\d\s\-()]{7,15}$/.test(phone)) return 'ePhone';
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'eEmail';
+  if(!consent) return 'eConsent';
+  return '';
+}
+function buildLeadForm(phone,email,FD){
+  const fd=new FD();
+  if(ENTRY_PHONE&&phone) fd.append(ENTRY_PHONE,phone);
+  if(ENTRY_EMAIL&&email) fd.append(ENTRY_EMAIL,email);
+  return fd;
+}
+/*PURE-END*/
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mName=(y,m,len)=>new Date(y,m,1).toLocaleDateString('en-IN',{month:len||'long'});
+const now=new Date();
+const today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const shortDate=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const mkId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+
+/* ---------- state ---------- */
+const EXAMPLE=[
+  {name:'Example whey A',price:'2499',pack:'1',scoop:'33',pro:'24'},
+  {name:'Example whey B',price:'2199',pack:'1',scoop:'30',pro:'18'},
+].map(migrate);
+let S={items:EXAMPLE.map(x=>({...x})),lang:'en',clean:false,cal:'m',pm:'g',dm:'scoops',spd:1,gpd:50,rv:'',askedSig:null};
+const okSpd=v=>{v=Math.round(+v);return v>=1&&v<=4?v:1};
+function applyState(s){
+  if(s&&Array.isArray(s.items)&&s.items.length){S={items:s.items.slice(0,MAX_PRODUCTS).map(migrate),lang:s.lang==='hi'?'hi':'en',clean:!!s.clean,cal:s.cal==='y'?'y':'m',pm:s.pm==='pct'?'pct':'g',dm:s.dm==='grams'?'grams':'scoops',spd:okSpd(s.spd),gpd:+s.gpd>0?+s.gpd:50,rv:s.rv==='side'||s.rv==='list'?s.rv:'',askedSig:null};return true}
+  return false;
+}
+try{applyState(JSON.parse(lsGet('protein_calc_state')))}catch(e){}
+let LIB=[];
+try{LIB=cleanLib(JSON.parse(lsGet('protein_calc_library')||'[]'),mkId)}catch(e){}
+/* his saved prefs (protein mode) */
+try{const p=JSON.parse(lsGet('protein_calc_prefs')||'null');if(p){if(p.pm)S.pm=p.pm==='pct'?'pct':'g';if(p.dm)S.dm=p.dm==='grams'?'grams':'scoops';if(p.spd)S.spd=okSpd(p.spd);if(+p.gpd>0)S.gpd=+p.gpd;if(p.rv==='side'||p.rv==='list')S.rv=p.rv}}catch(e){}
+/* one-time move of products saved by the older version of the page */
+if(lsGet('protein_calc_saved_products')){
+  const imp=importOld(lsGet,LIB,mkId);LIB=imp.lib;
+  if(lsSet('protein_calc_library',JSON.stringify(LIB))){try{localStorage.removeItem('protein_calc_saved_products')}catch(e){}}
+}
+const view={y:now.getFullYear(),m:now.getMonth()};
+
+/* ---------- saving: signed-in private db when the page has it, localStorage as the fallback ---------- */
+let dirty=false;
+function save(){
+  lsSet('protein_calc_state',JSON.stringify(S));
+  try{const p=JSON.parse(lsGet('protein_calc_prefs')||'{}')||{};p.pm=S.pm;p.dm=S.dm;p.spd=S.spd;p.gpd=S.gpd;p.rv=S.rv;lsSet('protein_calc_prefs',JSON.stringify(p))}catch(e){}
+}
+function saveLib(){
+  const ok=lsSet('protein_calc_library',JSON.stringify(LIB));
+  if(!ok) showToast(T[S.lang].storeFail);
+  return ok;
 }
 
+/* ---------- drawings (flat fills, no outlines) ---------- */
+const BOWL='M6 18 L86 18 Q86 74 46 74 Q6 74 6 18 Z';
+const EGG='M12 1.5C6.5 1.5 3 9.5 3 15c0 5.2 3.9 8.5 9 8.5s9-3.3 9-8.5C21 9.5 17.5 1.5 12 1.5Z';
+const TXT=`font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle"`;
+const eggSVG=`<svg viewBox="0 0 24 25" aria-hidden="true"><path d="${EGG}" fill="#cfc6b6"/></svg>`;
+let clipN=0;
+function scoopFig(pct,main,sub,fill){
+  const id='cl'+(clipN++), h=56*Math.min(1,Math.max(0,pct));
+  return `<svg viewBox="0 0 124 80" role="img" aria-label="${main} ${sub}"><defs><clipPath id="${id}"><path d="${BOWL}"/></clipPath></defs>
+  <rect x="84" y="24" width="38" height="11" rx="5.5" fill="#4a463f"/><path d="${BOWL}" fill="#2e2b27"/>
+  <rect x="0" y="${74-h}" width="92" height="${h}" fill="${fill}" clip-path="url(#${id})"/>
+  <g ${TXT} fill="#ede6d8"><text x="46" y="45" font-size="21" font-weight="600">${main}</text><text x="46" y="62" font-size="12.5" font-weight="500">${sub}</text></g></svg>`;
+}
+function tubFig(n,sub,fill,ink){
+  return `<svg viewBox="0 0 124 80" role="img" aria-label="${n} ${sub}">
+  <rect x="34" y="3" width="56" height="11" rx="3" fill="#4a463f"/>
+  <rect x="30" y="13" width="64" height="64" rx="9" fill="#2e2b27"/>
+  <rect x="31" y="28" width="62" height="36" fill="${fill}"/>
+  <g ${TXT} fill="${ink}"><text x="62" y="49" font-size="20" font-weight="600">${n}</text><text x="62" y="61" font-size="12.5" font-weight="500">${sub}</text></g></svg>`;
+}
+function calFig(d,sub,fill){
+  return `<svg viewBox="0 0 124 80" role="img" aria-label="${d} ${sub}">
+  <rect x="30" y="9" width="64" height="68" rx="9" fill="#2e2b27"/>
+  <path d="M31 26V18a8 8 0 0 1 8-8h46a8 8 0 0 1 8 8v8Z" fill="${fill}"/>
+  <rect x="44" y="3" width="6" height="14" rx="3" fill="#aaa398"/><rect x="74" y="3" width="6" height="14" rx="3" fill="#aaa398"/>
+  <g ${TXT}><text x="62" y="55" font-size="22" font-weight="600" fill="#ede6d8">${d}</text><text x="62" y="70" font-size="12.5" font-weight="500" fill="#aaa398">${sub}</text></g></svg>`;
+}
+/* a solid scoop in the protein's colour with a price written inside; the font shrinks with the label so it never leaves the cup */
+function priceScoop(label,fill,ink){
+  const fs=Math.min(34,64/(label.length*0.66));
+  return `<svg viewBox="4 14 98 64" role="img" aria-label="${label}"><rect x="82" y="24" width="18" height="10" rx="5" fill="${fill}" opacity=".55"/>
+  <path d="${BOWL}" fill="${fill}"/><text x="46" y="${(44+fs*0.36).toFixed(1)}" ${TXT} font-size="${fs.toFixed(1)}" font-weight="600" fill="${ink}">${label}</text></svg>`;
+}
+const dotScoop=x=>`<svg viewBox="4 14 98 64" aria-hidden="true"><rect x="82" y="24" width="18" height="10" rx="5" fill="${x.fill}" opacity=".55"/><path d="${BOWL}" fill="${x.fill}"/></svg>`;
+const badge=x=>x.tier?`<span class="badge ${x.tier}"><span aria-hidden="true">${x.tier==='good'?'▼':'▲'}</span>${T[S.lang][x.tier==='good'?'cheap':'pricey']}</span>`:'';
+const legendHTML=ok=>ok.map(x=>`<span class="lg">${dotScoop(x)}<span><b>${x.L} · ${esc(x.name)}</b></span>${badge(x)}${x.best?`<span class="note">${T[S.lang].bestNote}</span>`:''}</span>`).join('');
+
+const pdx=x=>perDay(x,S.dm,S.spd,S.gpd), dpx=x=>dailyPro(x,S.dm,S.spd,S.gpd);
+
+/* ---------- shop (Amazon affiliate buttons) ---------- */
+function linkFor(c){return LINKS[c.key]||(TAG?`https://www.amazon.in/s?k=${encodeURIComponent(c.query)}&tag=${encodeURIComponent(TAG)}`:'')}
+function buy(c,text){
+  const hr=linkFor(c);
+  return hr?`<a class="shopbtn" href="${esc(hr)}" target="_blank" rel="sponsored noopener">${text}</a>`
+  :`<span class="shopbtn off" aria-disabled="true" title="Link coming soon">${text}</span>`;
+}
+function renderShop(){$('#shop-grid').innerHTML=CATS.map((c,i)=>buy(c,'Buy '+c.label+' on Amazon')).join('')}
+
+/* ---------- toast ---------- */
 function showToast(msg){
- let t=$('#calcToast');
- if(!t){t=document.createElement('div');t.id='calcToast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
- t.textContent=msg;t.style.opacity='1';t.hidden=false;
- clearTimeout(t._tm);
- t._tm=setTimeout(()=>{t.style.opacity='0';setTimeout(()=>{t.hidden=true},200)},2800);
+  let t=$('#calcToast');
+  if(!t){t=document.createElement('div');t.id='calcToast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.textContent=msg;t.style.opacity='1';t.hidden=false;
+  clearTimeout(t._tm);
+  t._tm=setTimeout(()=>{t.style.opacity='0';setTimeout(()=>{t.hidden=true},200)},2800);
 }
 
-function getViewerUser(){
- try{const u=localStorage.getItem('protein_calc_user');return u?JSON.parse(u):null}catch(e){return null}
+/* ---------- input cards + saved products ---------- */
+const linked=it=>!!it.libId&&LIB.some(p=>p.id===it.libId);
+const linkRow=it=>{const p=LIB.find(x=>keyOf(x.name)===keyOf(it.name));it.libId=p?p.id:null};
+function renderInputs(){
+  const t=T[S.lang], pmG=S.pm==='g';
+  document.querySelectorAll('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===S.pm));
+  const f=(i,k,label,ph,pre,post,tip)=>`<div class="field"><label for="${k}-${i}">${label}</label>
+    <div class="in">${pre?`<span>${pre}</span>`:''}<input id="${k}-${i}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(S.items[i][k])}" placeholder="${ph}">${post?`<span>${post}</span>`:''}</div>${tip||''}</div>`;
+  const opts=it=>LIB.length?`<option value="">${t.loadPh}</option>${LIB.map(p=>`<option value="${esc(p.id)}"${it.libId===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}`:`<option value="">${t.loadNone}</option>`;
+  $('#pcards').innerHTML=S.items.map((it,i)=>{
+    const pl=packLabel(it.pack), on=linked(it);
+    return `<div class="pcard" data-i="${i}">
+    <div class="pcard-head"><span class="letter">${LETTERS[i]}</span>
+      <input id="name-${i}" data-k="name" value="${esc(it.name)}" placeholder="${esc(t.namePh(LETTERS[i]))}" aria-label="${esc(t.namePh(LETTERS[i]))}" autocomplete="off"></div>
+    <div class="loadbox"><select class="loadsel" data-load="${i}" aria-label="${esc(t.loadPh)} ${LETTERS[i]}"${LIB.length?'':' disabled'}>${opts(it)}</select>
+      <button type="button" class="act" data-act="upd" data-i="${i}"${on?'':' disabled'} title="${esc(on?t.tipUpd:t.tipLoadFirst)}">${t.upd}</button>
+      <button type="button" class="act" data-act="del" data-i="${i}"${on?'':' disabled'} title="${esc(on?t.tipDel:t.tipLoadFirst)}">${t.del}</button></div>
+    ${f(i,'price',t.fPrice,'2499','₹','')}
+    ${f(i,'pack',t.fPack,'1','','',`<span class="tip ${pl?'ok':''}" id="pk-${i}">${pl?esc(t.packRead(pl)):esc(t.packTip)}</span>`)}
+    ${f(i,'scoop',t.fServ,'33','','g')}
+    ${pmG?f(i,'pro',t.fPro,'24','','g'):f(i,'pct',t.fPct,'78','','%')}
+    <p class="err" id="err-${i}"></p>
+    <div class="pcard-foot"><button type="button" class="act save" data-act="save" data-i="${i}">${t.saveRow}</button>
+    ${S.items.length>1?`<button type="button" class="quiet" data-rm="${i}" aria-label="${t.remove} ${LETTERS[i]}">${t.remove}</button>`:''}</div>
+    </div>`}).join('');
+  const full=!canAdd(S.items.length);
+  $('#addrow').innerHTML=`<button type="button" class="chip" id="add-btn"${full?' disabled aria-describedby="add-hint"':''}>${t.add}</button>
+    <button type="button" class="chip" id="saveall-btn">${t.saveAll}</button>${full?`<span class="hint" id="add-hint">${t.maxHint}</span>`:''}`;
+  renderResultsErrors();
 }
-function updateAuthUI(){
- const u=getViewerUser(),modal=$('#authModal'),userPill=$('#userPill'),userIdent=$('#userIdent');
- if(u&&(u.phone||u.email||u.skipped)){
-  if(modal)modal.hidden=true;
-  if(userPill){userPill.hidden=!(u.phone||u.email);userIdent.textContent=u.phone||u.email||''}
- }else{
-  if(modal)modal.hidden=false;
-  if(userPill)userPill.hidden=true;
- }
+/* keep Update / Delete in step with the name being typed, without rebuilding the card */
+function syncLinkUI(i){
+  const it=S.items[i], card=document.querySelector(`.pcard[data-i="${i}"]`); if(!card) return;
+  const on=linked(it);
+  card.querySelectorAll('[data-act="upd"],[data-act="del"]').forEach(b=>b.disabled=!on);
+  const sel=card.querySelector('.loadsel'); if(sel) sel.value=on?it.libId:'';
+}
+/* two-step button: first tap asks "Sure?", second tap within 3 s does it (confirm() is blocked on this page) */
+function armed(btn,fn){
+  if(btn.dataset.armed){clearTimeout(btn._tm);delete btn.dataset.armed;btn.classList.remove('arm');fn();return}
+  btn.dataset.armed='1';btn.dataset.orig=btn.textContent;btn.textContent=T[S.lang].sure;btn.classList.add('arm');
+  btn._tm=setTimeout(()=>{delete btn.dataset.armed;btn.classList.remove('arm');btn.textContent=btn.dataset.orig},3000);
+}
+function setPm(pm){
+  if(pm!==S.pm) convertRows(S.items,pm);
+  S.pm=pm;dirty=true;
+}
+function saveItem(it){
+  const t=T[S.lang];
+  if(!it.name.trim()){showToast(t.needName);return false}
+  if(!(proOf(it,S.pm)>0)){showToast(t.needPro);return false}
+  const r=upsertLib(LIB,snapshot(it,S.pm),mkId());
+  LIB=r.lib;linkRow(it);
+  if(!saveLib()) return false;
+  
+  showToast(r.res==='updated'?t.savedUpd(it.name.trim()):t.savedNew(it.name.trim()));
+  return true;
+}
+function libAction(act,i,btn){
+  const t=T[S.lang], it=S.items[i]; if(!it) return;
+  if(act==='save'){if(saveItem(it)){renderInputs();save()}}
+  else if(act==='upd'){
+    const p=LIB.find(x=>x.id===it.libId); if(!p) return;
+    if(!it.name.trim()){showToast(t.needName);return}
+    if(!(proOf(it,S.pm)>0)){showToast(t.needPro);return}
+    const r=updateLibEntry(LIB,p.id,snapshot(it,S.pm));
+    if(r.err){showToast(t[r.err]||t.dupName);return}
+    LIB=r.lib;saveLib();renderInputs();showToast(t.updated(r.entry.name));
+  }
+  else if(act==='del'){
+    const p=LIB.find(x=>x.id===it.libId); if(!p) return;
+    armed(btn,()=>{
+      LIB=deleteLib(LIB,p.id);S.items.forEach(x=>{if(x.libId===p.id)x.libId=null});
+      saveLib();renderInputs();save();showToast(t.deleted(p.name));
+    });
+  }
+}
+function saveAll(){
+  const t=T[S.lang]; let saved=0,skipped=0;
+  S.items.forEach(it=>{
+    if(it.name.trim()&&proOf(it,S.pm)>0){const r=upsertLib(LIB,snapshot(it,S.pm),mkId());LIB=r.lib;linkRow(it);saved++}
+    else if(it.name||it.pro||it.pct||it.price)skipped++;
+  });
+  if(!saved){showToast(t.saveAllNone);return}
+  saveLib();renderInputs();save();showToast(t.saveAllOk(saved,skipped));
+}
+function loadProduct(i,id){
+  const t=T[S.lang], it=S.items[i], p=LIB.find(x=>x.id===id); if(!it||!p) return;
+  Object.assign(it,{name:p.name,pro:p.pro,pct:p.pct,scoop:p.scoop,pack:p.pack,price:'',libId:p.id});
+  const r=fitModeTo(it,S.pm); if(r.pm!==S.pm){setPm(r.pm);showToast(t[r.toast])}
+  convertRows(S.items,S.pm);dirty=true;
+  renderInputs();renderResults();
+  const f=$('#price-'+i);if(f)f.focus();
+  showToast(t.loaded(p.name));
 }
 
-/* recommended protein/day = the HIGHER protein per scoop the viewer entered × their scoops/day */
-function recGpd(){
- let best=null;
- S.rows.forEach((r,i)=>{const p=proOf(r);if(p>0&&(!best||p>best.p))best={p,name:r.name.trim()||'Product '+(i+1)}});
- return best?{v:round1(best.p*S.spd),p:best.p,name:best.name}:null;
+/* ---------- answer ---------- */
+function renderResultsErrors(){
+  const t=T[S.lang], {rows}=rankAll(S.items,S.pm);
+  rows.forEach(x=>{const e=$('#err-'+x.i);if(e)e.textContent=(!x.r.valid&&x.r.touched)?t[x.r.err]:''});
 }
+function rankList(ok,best,worst,dp,t){
+  const same=worst.r.perG-best.r.perG<1e-9;
+  return `<ol class="rank">${ok.map((x,k)=>{
+    const xy=(x.r.perG-best.r.perG)*dp*365, xm=xy/365*30;
+    const extra=same?`<p class="xtra">${t.lSame}</p>`
+      :x===best?`<p class="xtra ${x.tier}">${t.lSave(inr((worst.r.perG-best.r.perG)*dp*365),inr((worst.r.perG-best.r.perG)*dp*30),esc(worst.name))}</p>`
+      :`<p class="xtra ${x.tier}">${t.lPay(inr(xy),inr(xm),'₹'+(x.r.perG-best.r.perG).toFixed(2),esc(best.name))}</p>`;
+    return `<li class="lrow ${x.tier}"><div class="lt">${x.tier?badge(x):`<span class="rk">#${k+1}</span>`}<b>${x.L} · ${esc(x.name)}</b><span class="lv">₹${x.r.perG.toFixed(2)}<small>${t.perGword}</small></span></div>
+      <div class="track" aria-hidden="true"><div class="fill ${x.tier}" style="width:${Math.max(6,x.r.perG/worst.r.perG*100).toFixed(1)}%"></div></div>${extra}
+      <div class="ls">${t.lMeta(inr(pdx(x)*365),inr(x.r.perScoop),fmt(x.r.pro),Math.round(x.r.scoops))}</div></li>`}).join('')}</ol>`;
+}
+function renderAnswer(rows,ok){
+  const t=T[S.lang], isG=S.dm==='grams', spd=S.spd, gpd=S.gpd;
+  rows.forEach(x=>{const e=$('#err-'+x.i);if(e)e.textContent=(!x.r.valid&&x.r.touched)?t[x.r.err]:''});
+  const rv=S.rv||(innerWidth>=700?'side':'list');
+  document.querySelectorAll('[data-rv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rv===rv));
+  const dayTxt=t.dayTxt(isG,isG?fmt(gpd):spd);
+  let v='', list='', note='';
+  if(ok.length>=2){
+    const best=ok[0], worst=ok[ok.length-1], dp=isG?gpd:best.r.pro*spd, sv=yearSave(best,worst,dp);
+    const cheap=ok.reduce((a,b)=>b.r.perScoop<a.r.perScoop?b:a);
+    const trap=cheap!==best&&cheap.r.perScoop<best.r.perScoop;
+    v=sv<1?`<div class="verdict neutral"><p class="v-big">${t.tie}</p></div>`
+      :`<div class="verdict"><p class="v-pick">${t.pick(esc(best.L+' · '+best.name))}</p>
+        <p class="v-big">${t.save(inr(sv))}</p><p class="v-sub">${t.saveSub(best.L,fmt(dp),spd,isG)}</p>
+        ${trap?`<p class="trap">${t.trap(esc(cheap.L+' · '+cheap.name),fmt(cheap.r.pro))}</p>`:''}</div>`;
+    note=isG?t.assumeG(fmt(gpd)):t.assumeS(spd,fmt(dp),esc(best.name));
+    if(rv==='list') list=rankList(ok,best,worst,dp,t);
+  } else if(ok.length===1){
+    const x=ok[0];
+    v=`<div class="verdict neutral"><p class="v-pick">${t.oneHead(esc(x.L+' · '+x.name),inr(x.r.perScoop))}</p>
+      <p class="v-big">${t.one}</p><p class="v-sub">${t.oneSub(inr(pdx(x)*daysIn(now.getFullYear(),now.getMonth())))}</p></div>`;
+    note=isG?t.assumeG(fmt(gpd)):'';
+  } else v=`<div class="verdict neutral"><p class="v-big">${t.none}</p></div>`;
+  $('#verdict').innerHTML=v;$('#ranklist').innerHTML=list;$('#assume').textContent=note;
+
+  const box=$('#eqs');
+  if(!ok.length||rv==='list'){box.innerHTML='';box.removeAttribute('data-count');return}
+  const cy=now.getFullYear(), cm=now.getMonth(), dm=daysIn(cy,cm);
+  const R4=[ // every row reads: picture = price
+    {ill:x=>scoopFig(x.r.pct,fmt(x.r.pro)+' g',t.protein,x.fill),val:r=>inr(r.perScoop),cap:r=>t.cScoop(fmt(r.scoop))},
+    {key:1,ill:x=>scoopFig(1,'25 g',t.protein,x.fill),val:r=>inr(r.fair25),cap:r=>`<span class="pgm">${t.perG('₹'+r.perG.toFixed(2))}</span><br>${t.cFair}`},
+    {ill:x=>tubFig(Math.floor(x.r.scoops),t.scoopsWord,x.fill,x.text),val:r=>inr(r.price),cap:r=>t.cPack(r.lasts)},
+    {ill:x=>calFig(dm,t.daysWord,x.fill),val:(r,x)=>inr(pdx(x)*dm),cap:()=>t.cMonth(mName(cy,cm),dayTxt)},
+  ];
+  box.className='eqs';box.dataset.count=countAttr(ok.length);
+  box.innerHTML=ok.map(x=>`<article class="eq-card ${x.tier}">
+    <header><span class="letter">${x.L}</span><span class="nm">${esc(x.name)}</span>${badge(x)}${x.best?`<span class="note">${t.bestNote}</span>`:''}</header>
+    ${R4.map(row=>`<div class="eq ${row.key?'key':''}"><figure>${row.ill(x)}</figure><span class="is" aria-hidden="true">=</span>
+      <div class="eqv"><b>${row.val(x.r,x)}</b><small>${row.cap(x.r)}</small></div></div>`).join('')}
+    <p class="eggs">${eggSVG.repeat(Math.min(x.r.eggs,6))}<span>${t.eggs(fmt(x.r.pro),x.r.eggs)}</span></p>
+    <p class="pctl">${t.pctLine(Math.round(x.r.pct*100))}</p>
+  </article>`).join('');
+}
+
+/* ---------- the one calendar section ---------- */
+function totalRow(x,sub,days){
+  const t=T[S.lang];
+  return `<div class="trow ${x.tier}">${dotScoop(x)}<span class="tn">${x.L} · ${esc(x.name)}${badge(x)}<small>${sub}</small></span>
+    <span class="pg"><b>${proteinTxt(days*dpx(x))} <i>${t.proGot}</i></b><small>${days} × ${fmt(dpx(x))} g</small></span>
+    <b class="tot">${inr(pdx(x)*days)}</b></div>`;
+}
+function renderMonth(ok){
+  const t=T[S.lang], {y,m}=view, d=daysIn(y,m);
+  const first=(new Date(y,m,1).getDay()+6)%7;
+  $('#cal').dataset.count=countAttr(ok.length);
+  let cells=t.wk.map(w=>`<div class="wkd">${w}</div>`).join('')+'<div class="day pad"></div>'.repeat(first);
+  const scoops=ok.map(x=>priceScoop('₹'+Math.round(pdx(x)),x.fill,x.text)).join('');
+  for(let day=1;day<=d;day++){
+    const isToday=+new Date(y,m,day)===+today0;
+    cells+=`<div class="day ${isToday?'today':''}"${isToday?' aria-current="date"':''}><span class="dn">${day}</span><div class="sc">${scoops}</div></div>`;
+  }
+  $('#cal').innerHTML=cells;
+  if(!ok.length){$('#cal-total').innerHTML=`<p class="empty" style="padding:12px 0">${t.none}</p>`;return}
+  const next=ok.map(x=>t.on(x.L,shortDate(new Date(today0.getTime()+lastsDays(x,S.dm,S.spd,S.gpd)*864e5)))).join(' · ');
+  $('#cal-total').innerHTML=ok.map(x=>totalRow(x,`${mName(y,m)} · ${d} × ${inr(pdx(x))}`,d)).join('')
+    +`<p class="foot">${t.nextPack}: ${next}</p>`;
+}
+function renderYear(ok){
+  const t=T[S.lang], y=view.y;
+  $('#months').dataset.count=countAttr(ok.length);
+  if(!ok.length){$('#months').innerHTML='';$('#year-total').innerHTML=`<p class="empty" style="padding:12px 0">${t.none}</p>`;return}
+  let total=0, html='';
+  for(let m=0;m<12;m++){
+    const d=daysIn(y,m); total+=d;
+    html+=`<button type="button" class="mcal ${m===view.m&&y===now.getFullYear()?'cur':''}" data-month="${m}" aria-label="${mName(y,m)} ${y}: ${ok.map(x=>`${x.L} ${inr(pdx(x)*d)}`).join(', ')}">
+      <span class="mh"><b>${mName(y,m)}</b><span>${t.days(d)}</span></span>
+      <span class="msc">${ok.map(x=>priceScoop(inr(pdx(x)*d),x.fill,x.text)).join('')}</span>
+    </button>`;
+  }
+  $('#months').innerHTML=html;
+  $('#year-total').innerHTML=ok.map(x=>totalRow(x,`${t.yearAll(y)} · ${total} × ${inr(pdx(x))}`,total)).join('');
+}
+function renderCalSection(ok){
+  const t=T[S.lang], yr=S.cal==='y';
+  document.querySelectorAll('[data-cal]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cal===S.cal));
+  $('#cal-sub').textContent=yr?t.subY:t.subM;
+  $('#cal-title').textContent=yr?String(view.y):mName(view.y,view.m)+' '+view.y;
+  $('#mv-prev').setAttribute('aria-label',t.prev);$('#mv-next').setAttribute('aria-label',t.next);
+  $('#cal-legend').innerHTML=legendHTML(ok);
+  $('#panel-m').hidden=yr;$('#panel-y').hidden=!yr;
+  if(yr) renderYear(ok); else renderMonth(ok);
+}
+
+function renderResults(){
+  const {rows,ok}=rankAll(S.items,S.pm);
+  renderAnswer(rows,ok);renderCalSection(ok);save();
+  maybeAskLead(ok.length);
+}
+
+/* ---------- how much protein a day ---------- */
+let askPending=false;
+const QPG=[25,30,50,75,100];
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderGpdChips(){
- const box=$('#gpdWrap .qp');if(!box)return;
- const rec=recGpd();
- const list=QP.gpd.filter(v=>!rec||Math.abs(v-rec.v)>1e-9);
- box.innerHTML=(rec?`<button type="button" data-qp="gpd" data-v="${rec.v}" class="rec${Math.abs(S.gpd-rec.v)<1e-9?' on':''}" title="${esc(fmtG(rec.p))} g per scoop of ${esc(rec.name)} × ${S.spd} scoop${S.spd>1?'s':''} a day">⭐ ${fmtG(rec.v)} g · recommended</button>`:'')
-  +list.map(v=>`<button type="button" data-qp="gpd" data-v="${v}" class="${Math.abs(S.gpd-v)<1e-9?'on':''}">${v} g</button>`).join('');
+  const t=T[S.lang], box=$('#qp'); if(!box) return;
+  const rec=recGpd(S.items,S.pm,S.spd);
+  const list=QPG.filter(v=>!rec||Math.abs(v-rec.v)>1e-9);
+  box.innerHTML=(rec?`<button type="button" data-qp="${rec.v}" class="rec${Math.abs(S.gpd-rec.v)<1e-9?' on':''}" title="${esc(fmt(rec.p))} g × ${S.spd}">${t.recChip(fmt(rec.v))}</button>`:'')
+    +list.map(v=>`<button type="button" data-qp="${v}" class="${Math.abs(S.gpd-v)<1e-9?'on':''}">${v} g</button>`).join('');
 }
-function syncDailyIntakeUI(){
- const isScoops=S.dm==='scoops';
- document.querySelectorAll('[data-dm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dm===S.dm));
- $('#spdWrap').hidden=!isScoops;
- $('#gpdWrap').hidden=isScoops;
- if(isScoops)$('#askBox').hidden=true;
- $('#spd').value=String(S.spd);
- $('#gpd').value=String(S.gpd);
- renderGpdChips();
+function syncDaily(){
+  const t=T[S.lang], g=S.dm==='grams';
+  document.querySelectorAll('[data-dm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dm===S.dm));
+  $('#spdWrap').hidden=g;$('#gpdWrap').hidden=!g;if(!g)$('#askBox').hidden=true;
+  $('#spd').innerHTML=[1,2,3,4].map(n=>`<option value="${n}"${n===S.spd?' selected':''}>${t.scoopOpt(n)}</option>`).join('');
+  $('#gpd').value=String(S.gpd);
+  renderGpdChips();
 }
+const allComplete=()=>S.items.length>=2&&S.items.every(r=>calc(r,S.pm).valid);
+function checkComplete(){
+  if(!allComplete()) return false;
+  const {ok}=rankAll(S.items,S.pm), {spread,sig}=proteinSig(ok);
+  if(spread>=1&&S.askedSig!==sig){askProtein(sig,ok);return true}
+  return false;
+}
+function askProtein(sig,ok){
+  const t=T[S.lang];
+  S.askedSig=sig;S.dm='grams';askPending=true;
+  const rec=recGpd(S.items,S.pm,S.spd);if(rec)S.gpd=rec.v;
+  syncDaily();
+  $('#askTxt').innerHTML=t.askText(ok.map(x=>`${esc(x.name)}: <b>${fmt(x.r.pro)} g</b>`).join(', '),rec?{g:fmt(rec.v),name:esc(rec.name)}:null,S.spd);
+  $('#askBox').hidden=false;renderResults();
+  const g=$('#gpd'), box=$('#gpdWrap .in');
+  g.scrollIntoView({block:'center',behavior:reduced()?'auto':'smooth'});
+  setTimeout(()=>{g.focus({preventScroll:true});g.select()},300);
+  box.classList.add('pulse');setTimeout(()=>box.classList.remove('pulse'),3500);
+}
+const scrollToResults=()=>setTimeout(()=>{const el=$('#h-answer');if(el)el.scrollIntoView({behavior:reduced()?'auto':'smooth'})},80);
+function answered(){askPending=false}
 
-const linkRow=r=>{const k=r.name.trim().toLowerCase();r.libId=(LIB.find(p=>p.name.trim().toLowerCase()===k)||{}).id||null};
-function saveRow(r){
- const nameEl=$('#name'+r.id);
- if(!r.name.trim()){showToast('Give this product a name first, so you can find it later.');if(nameEl)nameEl.focus();return false}
- if(!(proOf(r)>0)){showToast('Fill in the protein first.');const el=$('#'+required()[0]+r.id);if(el)el.focus();return false}
- const res=upsertLib(snapshot(r));linkRow(r);
- if(!storeLib())return false;
- renderLib();rowsHTML();
- showToast(res==='updated'?`Updated “${r.name.trim()}” in your products ✓`:`Saved “${r.name.trim()}” ✓ Pick it from “My saved products” next time.`);
- return true;
+/* ---------- sign-up pop-up (Google Form) ---------- */
+let userMem=null;
+const getUser=()=>{const r=lsGet('protein_calc_user');if(r){try{return JSON.parse(r)}catch(e){}}return userMem};
+function setUser(u){userMem=u;lsSet('protein_calc_user',JSON.stringify(u))}
+function clearUser(){userMem=null;try{localStorage.removeItem('protein_calc_user')}catch(e){}}
+const leadDone=()=>{const u=getUser();return !!(u&&(u.phone||u.email||u.skipped))};
+function updateAuthUI(){
+  const u=getUser();
+  $('#userPill').hidden=!(u&&(u.phone||u.email));
+  $('#userIdent').textContent=(u&&(u.phone||u.email))||'';
+  if(leadDone()) $('#authModal').hidden=true;
 }
+/* the pop-up waits for the first real comparison the visitor made, then shows once after 1.5 s */
+let asked=false;
+function maybeAskLead(okCount){
+  if(asked||leadDone()||!dirty||okCount<2||askPending) return;
+  asked=true;
+  setTimeout(()=>{if(leadDone())return;if(askPending){asked=false;return}openAuth()},1500);
+}
+function openAuth(){
+  $('#authModal').hidden=false;
+  setTimeout(()=>{const p=$('#authPhone');if(p)p.focus({preventScroll:true})},30);
+}
+function closeAuth(){
+  $('#authModal').hidden=true;
+  const r=$('#verdict');if(r)r.focus({preventScroll:true});
+}
+function skipAuth(){setUser({skipped:true,date:new Date().toISOString()});closeAuth();updateAuthUI()}
+document.addEventListener('keydown',e=>{
+  const m=$('#authModal');if(m.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();skipAuth();return}
+  if(e.key==='Tab'){ /* keep focus inside the pop-up */
+    const f=[...m.querySelectorAll('input,button')].filter(x=>!x.disabled&&x.offsetParent!==null);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(!m.contains(document.activeElement)){e.preventDefault();first.focus()}
+    else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+$('#authModal').addEventListener('click',e=>{if(e.target===e.currentTarget)skipAuth()});
+async function sendLead(phone,email){
+  if(!(GOOGLE_FORM_URL&&(ENTRY_PHONE||ENTRY_EMAIL))) return false;
+  try{
+    /* no-cors: an opaque reply means it left the page; a blocked request (CSP, offline) throws and is reported, never swallowed */
+    await fetch(GOOGLE_FORM_URL,{method:'POST',mode:'no-cors',body:buildLeadForm(phone,email,FormData)});
+    return true;
+  }catch(e){return false}
+}
+$('#authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const t=T[S.lang], errEl=$('#authErr'), phone=$('#authPhone').value.trim(), email=$('#authEmail').value.trim();
+  const bad=validateLead(phone,email,$('#authConsent').checked);
+  if(bad){errEl.textContent=t[bad];errEl.hidden=false;return}
+  errEl.hidden=true;
+  const btn=$('#authGo');btn.disabled=true;
+  const sent=await sendLead(phone,email);
+  btn.disabled=false;
+  if(!sent){errEl.textContent=t.eSend;errEl.hidden=false;return}
+  setUser({phone,email,date:new Date().toISOString()});
+  closeAuth();updateAuthUI();showToast(t.thanks);
+});
+$('#authSkip').addEventListener('click',skipAuth);
 
+/* ---------- events ---------- */
+function setClean(){
+  const t=T[S.lang], b=$('#clean-btn');
+  document.body.classList.toggle('clean',!!S.clean);b.setAttribute('aria-pressed',!!S.clean);b.textContent=S.clean?t.inputs:t.results;
+}
+function setLang(l){
+  S.lang=l;const t=T[l];
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('[data-th]').forEach(e=>{const v=t[e.dataset.th];if(typeof v==='string')e.innerHTML=v});
+  document.querySelectorAll('[data-tph]').forEach(e=>{const v=t[e.dataset.tph];if(typeof v==='string')e.placeholder=v});
+  document.documentElement.lang=l==='hi'?'hi-Latn':'en';
+  setClean();syncDaily();renderInputs();renderResults();
+}
+function swapAnim(){
+  const p=$(S.cal==='y'?'#panel-y':'#panel-m');
+  p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap');
+}
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-pm],[data-dm],[data-view],[data-rm],[data-qp],[data-saverow],[data-rowupd],[data-rowdel],[data-libdel],[data-libsel],#libCompare,#saveAll,#seeRes,#add,#go,#signOutBtn');if(!t)return;
- if(t.dataset.pm){setPm(t.dataset.pm);rowsHTML();renderResults()}
- else if(t.dataset.dm){S.dm=t.dataset.dm;savePrefs();syncDailyIntakeUI();if(S.show)renderResults()}
- else if(t.dataset.view){S.view=t.dataset.view;renderResults()}
- else if(t.dataset.rm){S.rows=S.rows.filter(r=>r.id!==+t.dataset.rm);rowsHTML();renderResults()}
- else if(t.dataset.qp==='gpd'){
-  S.gpd=+t.dataset.v;savePrefs();syncDailyIntakeUI();S.show=true;renderResults();scrollToResults();
- }
- else if(t.dataset.qp){
-  const rowEl=t.closest('[data-row]');const r=rowEl&&S.rows.find(x=>x.id===+rowEl.dataset.row);if(!r)return;
-  const k=t.dataset.qp,v=t.dataset.v;
-  r[k]=v;const inp=$('#'+k+r.id);if(inp)inp.value=v;
-  if(k==='pack'){r.unit='kg';const u=$('#unit'+r.id);if(u)u.value='kg'}
-  afterRowChange(r,k);
-  focusNext(r);
- }
- else if(t.dataset.rowupd){
-  const r=S.rows.find(x=>x.id===+t.dataset.rowupd),p=r&&LIB.find(x=>x.id===r.libId);if(!p)return;
-  if(!r.name.trim()){showToast('Give this product a name first.');$('#name'+r.id).focus();return}
-  if(!(proOf(r)>0)){showToast('Fill in the protein first.');return}
-  const k=r.name.trim().toLowerCase();
-  if(LIB.some(x=>x!==p&&x.name.trim().toLowerCase()===k)){showToast('Another saved product already has this name.');return}
-  Object.assign(p,snapshot(r));
-  if(!storeLib())return;
-  rowsHTML();showToast(`Updated “${p.name}” ✓`);
- }
- else if(t.dataset.rowdel){
-  const r=S.rows.find(x=>x.id===+t.dataset.rowdel),p=r&&LIB.find(x=>x.id===r.libId);if(!p)return;
-  if(!confirm(`Delete “${p.name}” from your saved products?`))return;
-  LIB=LIB.filter(x=>x!==p);S.rows.forEach(x=>{if(x.libId===p.id)x.libId=null});
-  storeLib();rowsHTML();showToast(`Deleted “${p.name}” from saved products.`);
- }
- else if(t.dataset.saverow){const r=S.rows.find(x=>x.id===+t.dataset.saverow);if(r)saveRow(r)}
- else if(t.id==='saveAll'){
-  let saved=0,skipped=0;
-  S.rows.forEach(r=>{if(r.name.trim()&&proOf(r)>0){upsertLib(snapshot(r));linkRow(r);saved++}else if(r.name||r.protein||r.pct||r.price)skipped++});
-  if(!saved){showToast('Add a name and protein to a product to save it.');return}
-  if(!storeLib())return;
-  renderLib();rowsHTML();
-  showToast(`Saved ${saved} product${saved>1?'s':''} ✓${skipped?` (${skipped} skipped: needs a name and protein)`:''}`);
- }
- else if(t.dataset.libdel){
-  const p=LIB.find(x=>x.id===t.dataset.libdel);if(!p)return;
-  if(confirm(`Delete “${p.name}” from your saved products?`)){LIB=LIB.filter(x=>x!==p);storeLib();renderLib();rowsHTML();showToast('Deleted.')}
- }
- else if(t.dataset.libsel){
-  const boxes=[...document.querySelectorAll('.libchk')],all=boxes.every(b=>b.checked);
-  boxes.forEach(b=>b.checked=!all);t.textContent=all?'Select all':'Clear selection';
- }
- else if(t.id==='libCompare'){
-  const ids=[...document.querySelectorAll('.libchk:checked')].map(b=>b.value);
-  if(!ids.length){showToast('Tick at least one product to compare.');return}
-  uid=0;
-  S.rows=ids.map(id=>Object.assign(newRow(),pickFields(LIB.find(p=>p.id===id)||{})));
-  if(S.rows.length<2)S.rows.push(newRow());
-  S.rows.forEach(fitModeTo);convertRows(S.pm);
-  S.askedSig=null;rowsHTML();renderResults();
-  const f=$('#price'+S.rows[0].id);if(f){f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}
-  showToast('Now enter today’s price for each product.');
- }
- else if(t.id==='seeRes'){scrollToResults()}
- else if(t.id==='add'){const r=newRow();S.rows.push(r);rowsHTML();renderResults();const n=$('#name'+r.id);if(n)n.focus()}
- else if(t.id==='go'){
-  S.show=true;
-  if(checkComplete(true))return;   // different protein per scoop → ask daily protein first
-  renderResults();scrollToResults();
- }
- else if(t.id==='signOutBtn'){
-  if(confirm('Sign out of this device?')){localStorage.removeItem('protein_calc_user');updateAuthUI()}
- }
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang) setLang(b.dataset.lang);
+  else if(b.dataset.rv){S.rv=b.dataset.rv;renderResults()}
+  else if(b.dataset.dm){S.dm=b.dataset.dm;answered();syncDaily();renderResults()}
+  else if(b.dataset.qp){S.gpd=+b.dataset.qp;answered();syncDaily();renderResults();scrollToResults()}
+  else if(b.id==='seeRes'){answered();renderResults();scrollToResults()}
+  else if(b.dataset.pm){if(b.dataset.pm!==S.pm){setPm(b.dataset.pm);renderInputs();renderResults()}}
+  else if(b.dataset.act) libAction(b.dataset.act,+b.dataset.i,b);
+  else if(b.id==='saveall-btn') saveAll();
+  else if(b.dataset.rm!==undefined){S.items.splice(+b.dataset.rm,1);dirty=true;renderInputs();renderResults()}
+  else if(b.id==='add-btn'){if(canAdd(S.items.length)){S.items.push(blank());dirty=true;renderInputs();renderResults();$('#name-'+(S.items.length-1)).focus()}}
+  else if(b.dataset.cal){if(S.cal!==b.dataset.cal){S.cal=b.dataset.cal;renderResults();swapAnim()}}
+  else if(b.dataset.mv){
+    const s=+b.dataset.mv;
+    if(S.cal==='y') view.y+=s; else{view.m+=s;if(view.m<0){view.m=11;view.y--}if(view.m>11){view.m=0;view.y++}}
+    renderResults();
+  }
+  else if(b.dataset.month!==undefined){view.m=+b.dataset.month;S.cal='m';renderResults();swapAnim();$('#h-cal').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+  else if(b.id==='signOutBtn') armed(b,()=>{clearUser();b.textContent=T[S.lang].signOut;updateAuthUI()});
 });
-
-$('#authForm').addEventListener('submit',e=>{
- e.preventDefault();
- const phone=$('#authPhone').value.trim();
- const email=$('#authEmail').value.trim();
- const errEl=$('#authErr');
- if(!phone && !email){errEl.textContent='Please enter a phone number or an email address (or both).';errEl.hidden=false;return}
- if(phone && !/^\+?[\d\s\-()]{7,15}$/.test(phone)){errEl.textContent='Please enter a valid phone number.';errEl.hidden=false;return}
- if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){errEl.textContent='Please enter a valid email address.';errEl.hidden=false;return}
- if(!$('#authConsent').checked){errEl.textContent='Please tick the box to agree, or tap "Skip" to use the calculator without sharing details.';errEl.hidden=false;return}
- errEl.hidden=true;
- const user={phone,email,date:new Date().toISOString()};
- try{localStorage.setItem('protein_calc_user',JSON.stringify(user))}catch(ex){}
- if(GOOGLE_FORM_URL && (ENTRY_PHONE || ENTRY_EMAIL)){
-  const fd=new FormData();
-  if(ENTRY_PHONE && phone) fd.append(ENTRY_PHONE,phone);
-  if(ENTRY_EMAIL && email) fd.append(ENTRY_EMAIL,email);
-  try{fetch(GOOGLE_FORM_URL,{method:'POST',mode:'no-cors',body:fd}).catch(()=>{})}catch(ex){}
- }
- updateAuthUI();
- showToast('Thanks! Details saved.');
+$('#pcards').addEventListener('change',e=>{
+  if(e.target.dataset.load!==undefined){if(e.target.value)loadProduct(+e.target.dataset.load,e.target.value);return}
+  if(e.target.dataset.k) checkComplete(); /* leaving a field: if everything is filled, ask protein per day */
 });
-
-$('#authSkip').addEventListener('click',()=>{
- try{localStorage.setItem('protein_calc_user',JSON.stringify({skipped:true,date:new Date().toISOString()}))}catch(ex){}
- $('#authModal').hidden=true;
+$('#spd').addEventListener('change',e=>{S.spd=okSpd(e.target.value);dirty=true;renderGpdChips();renderResults()});
+$('#gpd').addEventListener('input',e=>{S.gpd=+e.target.value>0?+e.target.value:50;dirty=true;answered();renderGpdChips();renderResults()});
+$('#gpd').addEventListener('keydown',e=>{if(e.key==='Enter')scrollToResults()});
+matchMedia('(max-width:699px)').addEventListener('change',()=>{if(!S.rv)renderResults()});
+$('#pcards').addEventListener('input',e=>{
+  const k=e.target.dataset.k, t=T[S.lang];
+  if(!k) return;
+  const i=+e.target.closest('.pcard').dataset.i;S.items[i][k]=e.target.value;dirty=true;
+  if(k==='name'){linkRow(S.items[i]);syncLinkUI(i)}
+  if(k==='pack'){const pl=packLabel(e.target.value),tip=$('#pk-'+i);tip.textContent=pl?t.packRead(pl):t.packTip;tip.classList.toggle('ok',!!pl)}
+  renderResults();
 });
+$('#ex-btn').onclick=()=>{S.items=EXAMPLE.map(x=>({...x}));dirty=true;renderInputs();renderResults()};
+$('#clear-btn').onclick=()=>{S.items=[blank(),blank()];dirty=true;renderInputs();renderResults();$('#name-0').focus()};
+$('#clean-btn').onclick=()=>{S.clean=!S.clean;setClean();save()};
 
-function onRowInput(e){
- const sel=e.target.dataset.load;
- if(sel){
-  if(e.type!=='change'||!e.target.value)return;
-  const r=S.rows.find(x=>x.id===+sel),p=LIB.find(x=>x.id===e.target.value);if(!r||!p)return;
-  Object.assign(r,pickFields(p),{price:'',libId:p.id});
-  fitModeTo(r);convertRows(S.pm);
-  rowsHTML();renderResults();
-  const f=$('#price'+r.id);if(f)f.focus();
-  showToast(`Loaded “${p.name}”. Enter today’s price.`);
-  return;
- }
- const k=e.target.dataset.k,row=e.target.closest('[data-row]');if(!k||!row)return;
- const r=S.rows.find(x=>x.id===+row.dataset.row);if(!r)return;
- r[k]=e.target.value;
- afterRowChange(r,k);
- if(e.type==='change')checkComplete();   // fires when the user leaves a field: if everything's filled, ask protein/day
-}
-$('#rows').addEventListener('input',onRowInput);
-$('#rows').addEventListener('change',onRowInput);
-$('#spd').addEventListener('change',e=>{S.spd=+e.target.value||1;savePrefs();renderGpdChips();if(S.show)renderResults()});
-const onGpd=e=>{S.gpd=+e.target.value||50;savePrefs();renderGpdChips();if(S.show)renderResults()};
-$('#gpd').addEventListener('input',onGpd);
-$('#gpd').addEventListener('keydown',e=>{if(e.key==='Enter'){S.show=true;renderResults();scrollToResults()}});
-
-/* init */
-loadLib();
-loadPrefs();
-document.querySelectorAll('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===S.pm));
-syncDailyIntakeUI();
-renderLib();
-rowsHTML();
 renderShop();
+
+setLang(S.lang);
 updateAuthUI();
+}
 </script>
 </body>
 </html>
